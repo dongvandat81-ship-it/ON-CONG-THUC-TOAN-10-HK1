@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>⚡ ĐẤU TRƯỜNG CÔNG THỨC TOÁN 10 – TRỌN BỘ 27 BÀI INFOGRAPHIC</title>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- QRCode.js (Tạo mã QR trực tiếp trên trình duyệt) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Paho MQTT (Truyền nhận dữ liệu Realtime qua WebSockets) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+
+  <!-- MathJax 3 Configuration & Loader -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          vec: ["\\overrightarrow{#1}", 1]
+        }
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: false }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #f59e0b;
+      --cyan: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f97316;
+      --bg-dark: #070b14;
+      --bg-card: #11192b;
+      --bg-card-hover: #1b2742;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #24334f;
+      --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.55), 0 8px 14px -6px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99999;
+    }
+
+    /* Header */
+    header {
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+    .brand span {
+      background: linear-gradient(135deg, #e0e7ff, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      background: #172136;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-icon:hover {
+      background: #24334f;
+      transform: scale(1.06);
+    }
+    .btn-icon.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.28s ease forwards;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-anim {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    /* Hero Title */
+    .title-banner {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .title-banner .sub {
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .title-banner h1 {
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fde047, #f59e0b, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.7rem;
+    }
+    .title-banner .motto {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    /* Cards & Stats */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .stat-pill {
+      background: #0a101d;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+    }
+    .stat-pill .num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-family: monospace;
+    }
+    .stat-pill .lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0.95rem 1.35rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      font-family: inherit;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+    .btn-lg {
+      padding: 1.15rem 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-accent  { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; }
+    .btn-cyan    { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; }
+    .btn-secondary { background: #1e2a42; color: #fff; border: 1px solid #334566; }
+    .btn-danger  { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+
+    /* Form Controls */
+    .input-group {
+      margin-bottom: 1.15rem;
+      width: 100%;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #cbd5e1;
+    }
+    .input-field {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background: #070b14;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      user-select: text;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Chapters Grid (Practice Mode) */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+    .chapter-card {
+      background: #0a101d;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chapter-card:hover {
+      border-color: var(--primary);
+      background: #141f36;
+      transform: translateY(-2px);
+    }
+    .chapter-card .ch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .chapter-card .ch-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .chapter-card .ch-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Lobby & QR */
+    .pin-display-wrapper {
+      background: #070b14;
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .pin-number {
+      font-size: 3.1rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--accent);
+      font-family: monospace;
+    }
+    .qr-container-box {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 156px;
+      min-height: 156px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .local-warning {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: #fde68a;
+      text-align: left;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #070b14;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .data-table th, .data-table td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+    .data-table th {
+      background: #17223a;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    /* Gameplay Screen */
+    .game-top-bar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.65rem;
+    }
+    .q-counter {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-pill {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde047;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: monospace;
+    }
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: #11192b;
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 2px solid var(--border-color);
+      color: #fff;
+      font-family: monospace;
+    }
+    .timer-badge.urgent {
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse 0.55s infinite alternate;
+    }
+    .final-badge {
+      display: none;
+      background: linear-gradient(135deg, #f43f5e, #f97316);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      animation: pulse 0.65s infinite alternate;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      max-width: 920px;
+      height: 8px;
+      background: #1e2a42;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.85rem;
+      width: 100%;
+      max-width: 920px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+    .meta-tag {
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .tag-lesson { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .tag-cat    { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+    .tag-type   { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+    .tag-level  { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+
+    .question-title {
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #fff;
+      overflow-x: auto;
+    }
+
+    .svg-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 1rem auto 0;
+      background: #070b14;
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      max-width: 480px;
+      border: 1px solid var(--border-color);
+    }
+    .svg-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Answers Grid */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: 1rem;
+    }
+    .ans-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-lg);
+      background: #11192b;
+      border: 2px solid var(--border-color);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      min-height: 76px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .ans-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #1a2540;
+      transform: translateY(-2px);
+    }
+    .ans-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.95;
+    }
+    .ans-prefix {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .ans-a .ans-prefix { background: #ef4444; color: #fff; }
+    .ans-b .ans-prefix { background: #3b82f6; color: #fff; }
+    .ans-c .ans-prefix { background: #10b981; color: #fff; }
+    .ans-d .ans-prefix { background: #f59e0b; color: #0f172a; }
+    .ans-text {
+      flex: 1;
+      overflow-x: auto;
+    }
+    .ans-btn.correct-highlight {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
+    }
+    .ans-btn.wrong-highlight {
+      background: rgba(239, 68, 68, 0.25) !important;
+      border-color: #ef4444 !important;
+    }
+
+    /* Feedback & Explanation */
+    .feedback-banner {
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: 0.9rem;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .combo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #fff;
+      font-weight: 800;
+      animation: pulse 0.55s infinite alternate;
+    }
+    .speed-badge {
+      background: linear-gradient(135deg, #06b6d4, #6366f1);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .explanation-card {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      background: #080d18;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      margin-top: 0.4rem;
+      text-align: left;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .explanation-card.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    .explanation-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .explanation-text {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .tip-box {
+      margin-top: 0.65rem;
+      padding: 0.6rem 0.9rem;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      color: #6ee7b7;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .student-wait-box {
+      background: rgba(17, 25, 43, 0.95);
+      border: 1.5px dashed var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 0.9rem;
+      width: 100%;
+      max-width: 920px;
+      text-align: center;
+    }
+
+    .gameplay-footer {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 0.9rem;
+    }
+
+    /* Formula Handbook Screen */
+    .handbook-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    .handbook-list {
+      width: 100%;
+      max-height: 62vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+    .formula-sheet-card {
+      background: #0a101d;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      text-align: left;
+    }
+    .formula-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .formula-sheet-title {
+      font-weight: 800;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0.55rem 0.7rem;
+      background: #11192b;
+      border-radius: 8px;
+      margin-top: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .formula-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #a5b4fc;
+    }
+    .formula-math {
+      font-size: 1rem;
+      color: #fde68a;
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+    .recall-hidden .formula-math:not(.revealed) {
+      filter: blur(7px);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    /* Leaderboard */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    .leaderboard-table tr {
+      background: #070b14;
+      border-bottom: 8px solid var(--bg-card);
+    }
+    .leaderboard-table td {
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+    }
+    .rank-cell { width: 58px; font-size: 1.25rem; text-align: center; }
+    .score-cell { text-align: right; color: var(--accent); font-family: monospace; font-size: 1.2rem; }
+
+    /* Badges */
+    .badges-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 1.25rem 0;
+    }
+    .badge-chip {
+      background: #070b14;
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #fbbf24;
+    }
+
+    /* Review wrong list */
+    .review-item {
+      background: #0a101d;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    /* Presentation Mode */
+    body.presentation-mode {
+      background: #020617;
+    }
+    body.presentation-mode .card,
+    body.presentation-mode .question-card,
+    body.presentation-mode .answers-grid,
+    body.presentation-mode .game-top-bar,
+    body.presentation-mode .progress-bar-container,
+    body.presentation-mode .explanation-card,
+    body.presentation-mode .feedback-banner,
+    body.presentation-mode .gameplay-footer,
+    body.presentation-mode .student-wait-box {
+      max-width: 95vw;
+    }
+    body.presentation-mode .question-title {
+      font-size: 1.95rem;
+    }
+    body.presentation-mode .ans-btn {
+      font-size: 1.45rem;
+      min-height: 102px;
+    }
+    body.presentation-mode .timer-badge {
+      font-size: 1.85rem;
+      padding: 8px 22px;
+    }
+
+    /* Toast & Modal */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999999;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: rgba(11, 18, 33, 0.96);
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      animation: fadeIn 0.25s ease;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      max-width: 430px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .home-stats { grid-template-columns: repeat(2, 1fr); }
+      .btn-grid, .answers-grid, .chapters-grid { grid-template-columns: 1fr; }
+      .card, .question-card { padding: 1.2rem; }
+      .pin-number { font-size: 2.35rem; }
+      .ans-btn { font-size: 0.98rem; min-height: 64px; padding: 0.95rem 1.05rem; }
+      .brand span { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand" onclick="App.confirmHome()">
+      <div class="brand-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+      <span>CÔNG THỨC TOÁN 10</span>
+    </div>
+    <div class="header-controls">
+      <button class="btn-icon" id="btnQuickHandbook" title="Mở Sổ tay công thức" onclick="App.showHandbook()">
+        <i class="fa-solid fa-book-bookmark"></i>
+      </button>
+      <button class="btn-icon" id="btnMute" title="Bật/Tắt Âm thanh">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+      <button class="btn-icon" id="btnPresentation" title="Chế độ Máy chiếu">
+        <i class="fa-solid fa-tv"></i>
+      </button>
+      <button class="btn-icon" id="btnHome" title="Về trang chủ">
+        <i class="fa-solid fa-house"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TRANG CHỦ -->
+    <div id="screenHome" class="screen active">
+      <div class="title-banner">
+        <div class="sub">NGUỒN: TOÁN 10 INFOGRAPHIC • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</div>
+        <h1>⚡ ĐẤU TRƯỜNG CÔNG THỨC TOÁN 10 ⚡</h1>
+        <div class="motto">
+          <i class="fa-solid fa-bolt"></i>
+          <span>100% Ôn tập Công thức • Điều kiện • Quy tắc • Không nặng tính toán</span>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <div class="home-stats">
+          <div class="stat-pill">
+            <div class="num">27</div>
+            <div class="lbl">Bài học SGK</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num">8</div>
+            <div class="lbl">Chuyên đề</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num" id="homeTotalQCount">60</div>
+            <div class="lbl">Câu hỏi Công thức</div>
+          </div>
+          <div class="stat-pill">
+            <div class="num">0%</div>
+            <div class="lbl">Tính toán nặng</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.96rem; color: #cbd5e1; margin-bottom: 1.4rem; line-height: 1.6;">
+          Giúp học sinh phản xạ nhanh và nhớ chính xác công thức, điều kiện áp dụng, định lí dấu và các "thần chú" ghi nhớ dễ nhầm xuyên suốt cả năm học Toán 10.
+        </p>
+
+        <div class="btn-grid">
+          <button class="btn btn-primary btn-lg" onclick="App.showTeacherSetup()">
+            <i class="fa-solid fa-chalkboard-user"></i> TẠO PHÒNG GIÁO VIÊN
+          </button>
+          <button class="btn btn-accent btn-lg" onclick="App.showJoinScreen()">
+            <i class="fa-solid fa-user-graduate"></i> THAM GIA THI ĐẤU
+          </button>
+          <button class="btn btn-cyan" onclick="App.showPracticeSelect()">
+            <i class="fa-solid fa-bullseye"></i> LUYỆN TẬP THEO CHỦ ĐỀ
+          </button>
+          <button class="btn btn-success" onclick="App.showHandbook()">
+            <i class="fa-solid fa-book-open"></i> SỔ TAY CÔNG THỨC (27 BÀI)
+          </button>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="App.startChallengeMode()">
+            <i class="fa-solid fa-fire"></i> Thử thách Tổng hợp (20 câu tăng tốc)
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="App.showHistoryScreen()">
+            <i class="fa-solid fa-trophy"></i> Bảng thành tích & Lịch sử
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CẤU HÌNH PHÒNG GIÁO VIÊN -->
+    <div id="screenTeacherSetup" class="screen">
+      <div class="card" style="max-width: 680px;">
+        <h2 style="margin-bottom: 1.25rem; text-align: center; color: #818cf8;">
+          <i class="fa-solid fa-sliders"></i> CẤU HÌNH ĐẤU TRƯỜNG CÔNG THỨC
+        </h2>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-layer-group"></i> CHỌN PHẠM VI KIẾN THỨC:</label>
+          <select id="cfgChapter" class="input-field">
+            <option value="ALL" selected>Toàn bộ 27 bài Toán 10 (60 câu công thức tổng hợp)</option>
+            <option value="CH1">Chủ đề 1: Mệnh đề & Tập hợp (Bài 1 – 2)</option>
+            <option value="CH2">Chủ đề 2: BPT & Hệ BPT bậc nhất 2 ẩn (Bài 3 – 4)</option>
+            <option value="CH3">Chủ đề 3: Hệ thức lượng trong tam giác (Bài 5 – 6)</option>
+            <option value="CH4">Chủ đề 4: Vectơ & Tọa độ phẳng Oxy (Bài 7 – 11)</option>
+            <option value="CH5">Chủ đề 5: Số gần đúng & Thống kê (Bài 12 – 14)</option>
+            <option value="CH6">Chủ đề 6: Hàm số, Bậc hai & PT quy về bậc hai (Bài 15 – 18)</option>
+            <option value="CH7">Chủ đề 7: Đường thẳng, Đường tròn & Ba đường Conic (Bài 19 – 22)</option>
+            <option value="CH8">Chủ đề 8: Đại số tổ hợp & Xác suất (Bài 23 – 27)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="input-group">
+            <label><i class="fa-solid fa-list-ol"></i> SỐ CÂU HỎI:</label>
+            <select id="cfgNumQuestions" class="input-field">
+              <option value="10">10 Câu (Khởi động 3 phút)</option>
+              <option value="15">15 Câu (Củng cố nhanh)</option>
+              <option value="20" selected>20 Câu (Tiêu chuẩn lớp học)</option>
+              <option value="30">30 Câu (Tổng ôn sâu)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-stopwatch"></i> THỜI GIAN / CÂU:</label>
+            <select id="cfgQuestionTime" class="input-field">
+              <option value="10">10 Giây (Phản xạ siêu tốc)</option>
+              <option value="15" selected>15 Giây (Chuẩn nhớ công thức)</option>
+              <option value="20">20 Giây (Thoải mái)</option>
+              <option value="30">30 Giây (Phân tích điều kiện)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fa-solid fa-users"></i> TÙY CHỌN MÔ PHỎNG:</label>
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; color: #e2e8f0; margin-top: 6px;">
+            <input type="checkbox" id="cfgIncludeDemoPlayers" checked style="width: 18px; height: 18px;">
+            Kèm 5 học sinh mô phỏng (Demo Bots) để thử giao diện & bảng xếp hạng
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 1.25rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="App.showHome()">QUAY LẠI</button>
+          <button class="btn btn-primary" style="flex: 2;" onclick="App.createRoom()">
+            <i class="fa-solid fa-qrcode"></i> TẠO PHÒNG & MÃ QR
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SẢNH CHỜ GIÁO VIÊN -->
+    <div id="screenTeacherLobby" class="screen">
+      <div class="card" style="text-align: center;">
+        <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 800; margin-bottom: 8px;">
+          MÃ PHÒNG & QR QUÉT THAM GIA (<span id="lobbyScopeLabel">Tổng hợp 27 bài</span>)
+        </div>
+
+        <div class="pin-display-wrapper">
+          <div class="pin-number" id="lobbyPinDisplay">--- ---</div>
+          <div style="color: #94a3b8; font-size: 0.9rem;">Học sinh quét mã QR hoặc nhập mã PIN để vào phòng thi đấu công thức:</div>
+          <div class="qr-container-box">
+            <div id="lobbyQrCode"></div>
+          </div>
+
+          <div id="localQrWarning" class="local-warning" style="display: none;">
+            <div style="font-weight: 800; margin-bottom: 6px;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Đang mở file cục bộ (file:// hoặc Preview):
+            </div>
+            <div style="margin-bottom: 8px;">Để điện thoại học sinh quét vào được, hãy tải file lên Netlify/Tinyhost rồi dán đường dẫn web vào ô dưới đây:</div>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="customHostUrl" class="input-field" style="padding: 0.5rem 0.8rem; font-size: 0.85rem;" placeholder="Ví dụ: https://congthuctoan10.netlify.app">
+              <button class="btn btn-accent btn-sm" onclick="App.updateCustomQrUrl()">Cập nhật QR</button>
+            </div>
+          </div>
+
+          <div id="mqttConnectionBadge" style="font-size: 0.84rem; color: #38bdf8; font-weight: 700;">
+            <i class="fa-solid fa-wifi"></i> Đang kết nối Trạm Realtime...
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span style="font-weight: 800; color: #fff;">
+            <i class="fa-solid fa-user-check"></i> Học sinh tham gia (<span id="playerCount">0</span>):
+          </span>
+          <span style="font-size: 0.84rem; color: var(--success); font-weight: 700;">
+            <i class="fa-solid fa-circle-dot"></i> Đang chờ bắt đầu
+          </span>
+        </div>
+
+        <table class="data-table" style="margin-bottom: 1.25rem;">
+          <thead>
+            <tr>
+              <th style="width: 60px; text-align: center;">STT</th>
+              <th>Họ và tên học sinh</th>
+              <th style="width: 130px; text-align: center;">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="playerTableBody"></tbody>
+        </table>
+
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="App.confirmHome()">ĐÓNG PHÒNG</button>
+          <button class="btn btn-success" style="flex: 2; font-size: 1.1rem;" onclick="App.startHostGame()">
+            <i class="fa-solid fa-rocket"></i> 🚀 BẮT ĐẦU GAME
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. HỌC SINH NHẬP MÃ PIN -->
+    <div id="screenJoin" class="screen">
+      <div class="card" style="max-width: 470px; text-align: center;">
+        <h2 style="margin-bottom: 1.4rem; color: var(--accent);">
+          <i class="fa-solid fa-right-to-bracket"></i> THAM GIA PHÒNG THI
+        </h2>
+
+        <div class="input-group">
+          <label>MÃ PHÒNG (PIN 6 SỐ):</label>
+          <input type="text" id="joinPinInput" class="input-field" placeholder="Ví dụ: 583214" style="text-align: center; font-size: 1.5rem; letter-spacing: 5px; font-family: monospace;" maxlength="7">
+        </div>
+
+        <div class="input-group">
+          <label>HỌ VÀ TÊN HỌC SINH:</label>
+          <input type="text" id="joinNameInput" class="input-field" placeholder="Ví dụ: Nguyễn Minh Anh" style="text-align: center;">
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 1.4rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="App.showHome()">QUAY LẠI</button>
+          <button class="btn btn-accent" style="flex: 2;" onclick="App.submitJoin()">
+            VÀO PHÒNG <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. HỌC SINH CHỜ GIÁO VIÊN -->
+    <div id="screenStudentWaiting" class="screen">
+      <div class="card" style="max-width: 480px; text-align: center;">
+        <div style="font-size: 3rem; color: var(--success); margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2 style="margin-bottom: 0.4rem;">ĐÃ VÀO PHÒNG THÀNH CÔNG!</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Tên của bạn đã gửi đến màn hình Giáo viên.</p>
+
+        <div style="background: #070b14; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.15rem;">
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Học sinh:</div>
+          <div id="studentWaitingName" style="font-size: 1.35rem; font-weight: 800; color: #38bdf8; margin: 4px 0 8px;">---</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Mã phòng:</div>
+          <div id="studentWaitingPin" style="font-size: 1.4rem; font-weight: 900; color: var(--accent); font-family: monospace;">--- ---</div>
+        </div>
+
+        <div class="student-wait-box">
+          <i class="fa-solid fa-hourglass-half fa-spin" style="color: var(--accent);"></i>
+          <span>Chú ý lên máy chiếu, chờ Thầy/Cô bấm bắt đầu...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CHỌN CHỦ ĐỀ LUYỆN TẬP -->
+    <div id="screenPracticeSelect" class="screen">
+      <div class="card" style="max-width: 880px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div>
+            <h2 style="color: #67e8f9;"><i class="fa-solid fa-bullseye"></i> LUYỆN TẬP CÔNG THỨC THEO CHỦ ĐỀ</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Chọn chuyên đề để rèn trí nhớ công thức kèm giải thích & mẹo nhớ ngay lập tức.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="App.showHome()">
+            <i class="fa-solid fa-arrow-left"></i> Quay lại
+          </button>
+        </div>
+
+        <label style="display: inline-flex; align-items: center; gap: 8px; background: #0a101d; border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: #fde68a; margin-bottom: 0.75rem;">
+          <input type="checkbox" id="practiceNoTimer" checked style="width: 17px; height: 17px;">
+          Không giới hạn thời gian (Thoải mái suy ngẫm & ghi nhớ công thức)
+        </label>
+
+        <div class="chapters-grid" id="practiceChaptersGrid"></div>
+      </div>
+    </div>
+
+    <!-- 7. SỔ TAY CÔNG THỨC 27 BÀI (ACTIVE RECALL) -->
+    <div id="screenHandbook" class="screen">
+      <div class="card" style="max-width: 960px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 1rem;">
+          <div>
+            <h2 style="color: #6ee7b7;"><i class="fa-solid fa-book-open"></i> SỔ TAY CÔNG THỨC TOÁN 10 (27 BÀI)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Tổng hợp ngắn gọn từ PDF Infographic • Bật chế độ Che công thức để tự kiểm tra trí nhớ!</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="App.showHome()">
+            <i class="fa-solid fa-arrow-left"></i> Trang chủ
+          </button>
+        </div>
+
+        <div class="handbook-toolbar">
+          <input type="text" id="handbookSearch" class="input-field" style="flex: 1; min-width: 200px; padding: 0.65rem 1rem;" placeholder="Tìm kiếm công thức (VD: Heron, sin, đỉnh parabol, tiếp tuyến, elip...)" oninput="App.renderHandbook()">
+          <select id="handbookChapterFilter" class="input-field" style="width: auto; padding: 0.65rem 0.9rem;" onchange="App.renderHandbook()">
+            <option value="ALL">Tất cả 8 chủ đề</option>
+            <option value="CH1">CĐ1: Mệnh đề & Tập hợp</option>
+            <option value="CH2">CĐ2: BPT & Hệ BPT 2 ẩn</option>
+            <option value="CH3">CĐ3: Hệ thức lượng</option>
+            <option value="CH4">CĐ4: Vectơ & Tọa độ</option>
+            <option value="CH5">CĐ5: Sai số & Thống kê</option>
+            <option value="CH6">CĐ6: Hàm số & PT căn</option>
+            <option value="CH7">CĐ7: Tọa độ Oxy & Conic</option>
+            <option value="CH8">CĐ8: Tổ hợp & Xác suất</option>
+          </select>
+          <button class="btn btn-accent btn-sm" id="btnToggleRecall" onclick="App.toggleRecallMode()">
+            <i class="fa-solid fa-eye-slash"></i> Che công thức
+          </button>
+        </div>
+
+        <div id="recallHint" style="display: none; font-size: 0.82rem; color: #fde68a; background: rgba(245, 158, 11, 0.12); padding: 6px 12px; border-radius: 8px; margin-bottom: 0.75rem; width: 100%; text-align: center;">
+          <i class="fa-solid fa-hand-pointer"></i> Nhấp vào từng ô công thức bị làm mờ để lật xem đáp án!
+        </div>
+
+        <div class="handbook-list" id="handbookList"></div>
+      </div>
+    </div>
+
+    <!-- 8. MÀN HÌNH CHƠI GAME CHÍNH -->
+    <div id="screenGameplay" class="screen">
+      <div class="game-top-bar">
+        <div class="q-counter">
+          <span id="qCounterDisplay">CÂU 01 / 20</span>
+          <span class="score-pill" id="liveScorePill">0 đ</span>
+        </div>
+        <span class="final-badge" id="finalShowdownBadge">🔥 CÂU CUỐI – FINAL SHOWDOWN 🔥</span>
+        <div class="timer-badge" id="timerBadge">
+          <i class="fa-regular fa-clock"></i> <span id="timerText">00:15</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="question-meta">
+          <span class="meta-tag tag-lesson" id="qLesson">Bài 6</span>
+          <span class="meta-tag tag-cat" id="qCategory">Hệ thức lượng</span>
+          <span class="meta-tag tag-type" id="qTypeTag">Nhận diện công thức</span>
+          <span class="meta-tag tag-level" id="qLevel">Nhận biết</span>
+        </div>
+
+        <div class="question-title" id="qQuestionText">Đang tải câu hỏi...</div>
+        <div class="svg-container" id="qSvgContainer" style="display: none;"></div>
+      </div>
+
+      <div id="feedbackBanner" class="feedback-banner"></div>
+
+      <div class="answers-grid" id="answersGrid">
+        <button class="ans-btn ans-a" onclick="App.handleSelectAnswer('A')">
+          <div class="ans-prefix">A</div>
+          <div class="ans-text" id="ansTextA">...</div>
+        </button>
+        <button class="ans-btn ans-b" onclick="App.handleSelectAnswer('B')">
+          <div class="ans-prefix">B</div>
+          <div class="ans-text" id="ansTextB">...</div>
+        </button>
+        <button class="ans-btn ans-c" onclick="App.handleSelectAnswer('C')">
+          <div class="ans-prefix">C</div>
+          <div class="ans-text" id="ansTextC">...</div>
+        </button>
+        <button class="ans-btn ans-d" onclick="App.handleSelectAnswer('D')">
+          <div class="ans-prefix">D</div>
+          <div class="ans-text" id="ansTextD">...</div>
+        </button>
+      </div>
+
+      <div class="explanation-card" id="explanationCard">
+        <div class="explanation-title">
+          <i class="fa-solid fa-lightbulb"></i> ĐÁP ÁN ĐÚNG: <span id="expCorrectAnswer" style="color:#6ee7b7; background:rgba(16,185,129,0.2); padding:1px 10px; border-radius:6px;">A</span>
+        </div>
+        <div class="explanation-text" id="expText"></div>
+        <div class="tip-box" id="expTipBox" style="display: none;"></div>
+      </div>
+
+      <div id="studentWaitNextBox" class="student-wait-box" style="display: none;">
+        <i class="fa-solid fa-hourglass-half fa-spin" style="color: var(--accent);"></i>
+        <span>Đã ghi nhận lựa chọn! Hãy chú ý lên máy chiếu và chờ Thầy/Cô chuyển câu...</span>
+      </div>
+
+      <div class="gameplay-footer">
+        <button id="btnNextQuestion" class="btn btn-primary" style="display: none; padding: 0.9rem 2rem; font-size: 1.05rem;" onclick="App.goToNextQuestion()">
+          CÂU TIẾP THEO <i class="fa-solid fa-forward"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 9. BẢNG XẾP HẠNG TRUNG GIAN -->
+    <div id="screenRoundLeaderboard" class="screen">
+      <div class="card" style="text-align: center; max-width: 720px;">
+        <h2 style="color: var(--accent); margin-bottom: 0.35rem;">
+          <i class="fa-solid fa-ranking-star"></i> BẢNG XẾP HẠNG TOP 5
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Cập nhật điểm thi đua sau câu hỏi vừa rồi</p>
+
+        <table class="leaderboard-table" id="roundLeaderboardTable"></table>
+
+        <div id="distractorAnalysisBox" style="margin-top: 1.2rem; text-align: left; background: #070b14; padding: 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: none;">
+          <div style="font-weight: 800; color: #38bdf8; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <i class="fa-solid fa-chart-pie"></i> PHÂN TÍCH TỈ LỆ CHỌN ĐÁP ÁN CỦA LỚP:
+          </div>
+          <div id="distractorStats" style="display: flex; gap: 14px; font-weight: 700; font-size: 0.9rem; flex-wrap: wrap;"></div>
+          <div id="distractorWarning" style="color: #fb7185; font-size: 0.84rem; margin-top: 8px; font-weight: 700; display: none;">
+            ⚠️ Cảnh báo: Có phương án nhiễu nhiều học sinh chọn! Thầy/Cô hãy nhắc lại công thức/điều kiện câu này.
+          </div>
+        </div>
+
+        <div id="studentWaitRoundBox" class="student-wait-box" style="display: none; margin-top: 1.25rem;">
+          <i class="fa-solid fa-spinner fa-spin" style="color: var(--accent);"></i>
+          <span>Thầy/Cô đang điều khiển trận đấu. Sẵn sàng cho câu tiếp theo nhé!</span>
+        </div>
+
+        <div id="teacherRoundControlBox" style="margin-top: 1.35rem;">
+          <button class="btn btn-primary" style="width: 100%; font-size: 1.1rem;" onclick="App.continueFromLeaderboard()">
+            TIẾP TỤC VÒNG ĐẤU <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. KẾT QUẢ CUỐI CÙNG -->
+    <div id="screenFinalResults" class="screen">
+      <div class="card" style="text-align: center; max-width: 860px;">
+        <div style="font-size: 3rem; margin-bottom: 0.3rem;">🏆</div>
+        <h1 style="color: var(--accent); margin-bottom: 0.35rem;">HOÀN THÀNH ĐẤU TRƯỜNG CÔNG THỨC!</h1>
+        <p style="color: var(--text-muted); margin-bottom: 1.35rem; font-size: 0.95rem;">Ôn tập trọn bộ 27 bài Toán 10 – Kết nối tri thức</p>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.25rem;">
+          <div style="background: #070b14; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 700;" id="finalScoreLabel">Tổng điểm</div>
+            <div id="finalScoreDisplay" style="font-size: 1.75rem; font-weight: 900; color: var(--accent); font-family: monospace;">0</div>
+          </div>
+          <div style="background: #070b14; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 700;" id="finalAccuracyLabel">Chính xác</div>
+            <div id="finalAccuracyDisplay" style="font-size: 1.75rem; font-weight: 900; color: var(--success);">0%</div>
+          </div>
+          <div style="background: #070b14; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 700;" id="finalComboLabel">Combo cao nhất</div>
+            <div id="finalMaxComboDisplay" style="font-size: 1.75rem; font-weight: 900; color: #f97316;">x0</div>
+          </div>
+        </div>
+
+        <div style="font-weight: 800; color: #fff; font-size: 0.9rem;">HUY HIỆU ĐẠT ĐƯỢC:</div>
+        <div class="badges-container" id="finalBadgesContainer"></div>
+
+        <!-- Xem lại công thức bị sai -->
+        <div id="wrongReviewSection" style="display: none; margin-top: 1.25rem; text-align: left;">
+          <h3 style="color: #fb7185; font-size: 1.05rem; margin-bottom: 0.75rem;">
+            <i class="fa-solid fa-rotate-left"></i> CÁC CÔNG THỨC CẦN ÔN LẠI (<span id="wrongCountLabel">0</span> câu):
+          </h3>
+          <div id="wrongReviewList" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- Báo cáo giáo viên & Xuất Excel A->Z -->
+        <div id="teacherReportSection" style="display: none; margin-top: 1.35rem; text-align: left; background: #070b14; border-radius: var(--radius-md); padding: 1.2rem; border: 1px solid var(--border-color);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+            <div>
+              <h3 style="color: #38bdf8; font-size: 1.05rem;">
+                <i class="fa-solid fa-square-poll-vertical"></i> BÁO CÁO KẾT QUẢ LỚP HỌC
+              </h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted);">Hỗ trợ xếp danh sách theo tên tiếng Việt A → Z & xuất Excel</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-secondary btn-sm" id="btnSortMode" onclick="App.toggleTeacherReportSort()">
+                <i class="fa-solid fa-arrow-down-a-z"></i> Xếp A → Z
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="App.copyTeacherReportTable()">
+                <i class="fa-solid fa-copy"></i> Sao chép
+              </button>
+              <button class="btn btn-success btn-sm" onclick="App.exportTableToExcelAZ()">
+                <i class="fa-solid fa-file-excel"></i> Xuất Excel (A → Z)
+              </button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px; text-align: center;">STT</th>
+                  <th>Họ và tên học sinh</th>
+                  <th style="width: 100px; text-align: right;">Điểm</th>
+                  <th style="width: 90px; text-align: center;">Đúng/Tổng</th>
+                  <th style="width: 85px; text-align: center;">Tỉ lệ</th>
+                  <th style="width: 110px; text-align: center;">Mức độ</th>
+                </tr>
+              </thead>
+              <tbody id="teacherReportTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.65rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="App.showHome()">
+            <i class="fa-solid fa-house"></i> TRANG CHỦ
+          </button>
+          <button class="btn btn-cyan" style="flex: 1;" onclick="App.showHandbook()">
+            <i class="fa-solid fa-book-open"></i> SỔ TAY CÔNG THỨC
+          </button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="App.restartSameGame()">
+            <i class="fa-solid fa-rotate-right"></i> CHƠI LẠI
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. LỊCH SỬ THÀNH TÍCH -->
+    <div id="screenHistory" class="screen">
+      <div class="card">
+        <h2 style="text-align: center; color: var(--accent); margin-bottom: 1.2rem;">
+          <i class="fa-solid fa-clock-rotate-left"></i> LỊCH SỬ ÔN TẬP CÔNG THỨC
+        </h2>
+
+        <div id="historyEmpty" style="text-align: center; color: var(--text-muted); padding: 2rem; display: none;">
+          Chưa có lịch sử chơi nào trên thiết bị này.
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="data-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Chủ đề / Tên</th>
+                <th style="text-align: right;">Điểm</th>
+                <th style="text-align: center;">Đúng</th>
+                <th style="text-align: center;">Tỉ lệ</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 1.35rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="App.showHome()">QUAY LẠI</button>
+          <button class="btn btn-danger" style="flex: 1;" onclick="App.confirmClearHistory()">
+            <i class="fa-solid fa-trash-can"></i> XÓA LỊCH SỬ
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal xác nhận (Thay thế alert/confirm) -->
+  <div class="modal-backdrop" id="customConfirmModal">
+    <div class="modal-box">
+      <div style="font-size: 2.2rem; color: var(--warning); margin-bottom: 0.6rem;">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+      <h3 id="modalTitle" style="margin-bottom: 0.5rem;">XÁC NHẬN</h3>
+      <p id="modalMessage" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.4rem; line-height: 1.5;"></p>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="App.closeModal()">HỦY</button>
+        <button id="modalConfirmBtn" class="btn btn-danger" style="flex: 1;">ĐỒNG Ý</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==============================================================
+       1. SOUND ENGINE (Web Audio API - Zero external assets)
+       ============================================================== */
+    const SoundEngine = {
+      ctx: null,
+      muted: false,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, type, startOffset, duration, vol = 0.25) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime + startOffset;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      },
+      playStart()   { this.tone(440, 'triangle', 0, 0.14, 0.2); this.tone(554.37, 'triangle', 0.1, 0.14, 0.2); this.tone(659.25, 'triangle', 0.2, 0.25, 0.24); },
+      playCorrect() { this.tone(523.25, 'sine', 0, 0.14, 0.26); this.tone(659.25, 'sine', 0.09, 0.14, 0.26); this.tone(1046.5, 'sine', 0.18, 0.32, 0.28); },
+      playWrong()   { this.tone(190, 'sawtooth', 0, 0.18, 0.2); this.tone(135, 'sawtooth', 0.14, 0.25, 0.22); },
+      playTick()    { this.tone(880, 'triangle', 0, 0.05, 0.09); },
+      playVictory() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 'triangle', i * 0.14, 0.38, 0.26)); },
+      toggle() {
+        this.init();
+        this.muted = !this.muted;
+        return this.muted;
+      }
+    };
+
+    /* ==============================================================
+       2. CONFETTI CANVAS ENGINE
+       ============================================================== */
+    const Confetti = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+      init() {
+        this.canvas = document.getElementById('confettiCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+      fire() {
+        if (!this.ctx) return;
+        const colors = ['#6366f1', '#f59e0b', '#10b981', '#ec4899', '#38bdf8'];
+        for (let i = 0; i < 65; i++) {
+          this.particles.push({
+            x: window.innerWidth / 2,
+            y: window.innerHeight * 0.45,
+            r: Math.random() * 5 + 3,
+            dx: (Math.random() - 0.5) * 16,
+            dy: (Math.random() - 0.78) * 15,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: Math.random() * 0.02 + 0.015
+          });
+        }
+        if (!this.animId) this.loop();
+      },
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.dx;
+          p.y += p.dy;
+          p.dy += 0.34;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            this.particles.splice(i, 1);
+            continue;
+          }
+          this.ctx.save();
+          this.ctx.globalAlpha = p.alpha;
+          this.ctx.fillStyle = p.color;
+          this.ctx.beginPath();
+          this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          this.ctx.fill();
+          this.ctx.restore();
+        }
+        if (this.particles.length > 0) this.animId = requestAnimationFrame(() => this.loop());
+        else {
+          this.animId = null;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    };
+
+    /* ==============================================================
+       3. CHAPTER METADATA (8 CHỦ ĐỀ - 27 BÀI TOÁN 10 KNTT)
+       ============================================================== */
+    const CHAPTERS = [
+      { id: "CH1", code: "Bài 1 – 2",  title: "Mệnh đề & Tập hợp", icon: "fa-circle-nodes", desc: "Lượng từ, kéo theo, giao/hợp/hiệu, phần bù, công thức đếm" },
+      { id: "CH2", code: "Bài 3 – 4",  title: "BPT & Hệ BPT bậc nhất 2 ẩn", icon: "fa-draw-polygon", desc: "Nét liền/nét đứt, miền nghiệm, định lí tối ưu tại đỉnh" },
+      { id: "CH3", code: "Bài 5 – 6",  title: "Hệ thức lượng trong tam giác", icon: "fa-shapes", desc: "GTLG 0°–180°, phụ/bù, côsin, sin, 4 công thức diện tích" },
+      { id: "CH4", code: "Bài 7 – 11", title: "Vectơ & Tọa độ phẳng Oxy", icon: "fa-arrows-up-down-left-right", desc: "Tổng/hiệu, tích số, trung điểm, trọng tâm, tích vô hướng" },
+      { id: "CH5", code: "Bài 12 – 14", title: "Số gần đúng & Thống kê", icon: "fa-chart-column", desc: "Sai số, quy tròn, trung vị, tứ phân vị, phương sai, ngoại lai" },
+      { id: "CH6", code: "Bài 15 – 18", title: "Hàm số, Bậc hai & PT chứa căn", icon: "fa-wave-square", desc: "TXĐ, biến thiên, đỉnh Parabol, dấu tam thức, bẫy bình phương" },
+      { id: "CH7", code: "Bài 19 – 22", title: "Đường thẳng, Đường tròn & Conic", icon: "fa-compass-drafting", desc: "VTPT/VTCP, góc, khoảng cách, tiếp tuyến, Elip, Hypebol, Parabol" },
+      { id: "CH8", code: "Bài 23 – 27", title: "Đại số tổ hợp & Xác suất", icon: "fa-dice", desc: "QTC/QTN, hoán vị, chỉnh hợp, tổ hợp, Newton, biến cố đối" }
+    ];
+
+    /* ==============================================================
+       4. INLINE SVG DIAGRAMS (Chuẩn hình học, sắc nét trên mọi màn hình)
+       ============================================================== */
+    function renderSvgDiagram(type) {
+      if (!type) return "";
+      switch (type) {
+        case "venn_intersect":
+          return `<svg width="280" height="145" viewBox="0 0 280 145">
+            <rect x="8" y="8" width="264" height="129" rx="12" fill="none" stroke="#334566" stroke-dasharray="5,4"/>
+            <defs><clipPath id="clipS"><circle cx="110" cy="72" r="46"/></clipPath></defs>
+            <circle cx="110" cy="72" r="46" fill="rgba(59,130,246,0.22)" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="170" cy="72" r="46" fill="rgba(244,114,182,0.22)" stroke="#f472b6" stroke-width="2"/>
+            <circle cx="170" cy="72" r="46" fill="rgba(245,158,11,0.55)" clip-path="url(#clipS)"/>
+            <text x="88" y="77" fill="#fff" font-weight="bold" font-size="16">S</text>
+            <text x="184" y="77" fill="#fff" font-weight="bold" font-size="16">T</text>
+            <text x="140" y="130" fill="#fbbf24" font-weight="bold" font-size="12" text-anchor="middle">Phần tô vàng: S ∩ T</text>
+          </svg>`;
+        case "venn_diff":
+          return `<svg width="280" height="145" viewBox="0 0 280 145">
+            <circle cx="140" cy="68" r="52" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
+            <circle cx="140" cy="76" r="28" fill="#070b14" stroke="#f59e0b" stroke-width="2"/>
+            <text x="140" y="34" fill="#6ee7b7" font-weight="bold" font-size="15" text-anchor="middle">S</text>
+            <text x="140" y="82" fill="#fbbf24" font-weight="bold" font-size="15" text-anchor="middle">T</text>
+            <text x="140" y="135" fill="#6ee7b7" font-weight="bold" font-size="12" text-anchor="middle">T ⊂ S → Phần tô xanh = C_S T = S \\ T</text>
+          </svg>`;
+        case "unit_circle":
+          return `<svg width="280" height="160" viewBox="0 0 280 160">
+            <line x1="20" y1="130" x2="260" y2="130" stroke="#64748b" stroke-width="2"/>
+            <line x1="140" y1="148" x2="140" y2="14" stroke="#64748b" stroke-width="2"/>
+            <path d="M 45,130 A 95 95 0 0 1 235,130" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="2.5"/>
+            <line x1="140" y1="130" x2="73" y2="63" stroke="#f59e0b" stroke-width="2.5"/>
+            <line x1="73" y1="63" x2="73" y2="130" stroke="#38bdf8" stroke-dasharray="4,3" stroke-width="1.8"/>
+            <line x1="73" y1="63" x2="140" y2="63" stroke="#10b981" stroke-dasharray="4,3" stroke-width="1.8"/>
+            <circle cx="73" cy="63" r="4.5" fill="#fbbf24"/>
+            <text x="48" y="54" fill="#fbbf24" font-size="12" font-weight="bold">M(x₀; y₀)</text>
+            <text x="64" y="146" fill="#38bdf8" font-size="12" font-weight="bold">x₀</text>
+            <text x="148" y="67" fill="#10b981" font-size="12" font-weight="bold">y₀</text>
+            <text x="239" y="146" fill="#94a3b8" font-size="11">1</text>
+            <text x="32" y="146" fill="#94a3b8" font-size="11">-1</text>
+            <text x="146" y="28" fill="#94a3b8" font-size="11">1</text>
+            <text x="155" y="114" fill="#f59e0b" font-size="12" font-weight="bold">α</text>
+          </svg>`;
+        case "triangle_rules":
+          return `<svg width="260" height="150" viewBox="0 0 260 150">
+            <circle cx="130" cy="82" r="62" fill="none" stroke="#334566" stroke-dasharray="4,4" stroke-width="1.8"/>
+            <polygon points="130,20 75,118 185,118" fill="rgba(99,102,241,0.16)" stroke="#818cf8" stroke-width="2.5"/>
+            <text x="125" y="14" fill="#fff" font-size="13" font-weight="bold">A</text>
+            <text x="58" y="128" fill="#fff" font-size="13" font-weight="bold">B</text>
+            <text x="192" y="128" fill="#fff" font-size="13" font-weight="bold">C</text>
+            <text x="130" y="135" fill="#fbbf24" font-size="13" font-weight="bold" text-anchor="middle">a</text>
+            <text x="166" y="68" fill="#6ee7b7" font-size="13" font-weight="bold">b</text>
+            <text x="88" y="68" fill="#38bdf8" font-size="13" font-weight="bold">c</text>
+            <circle cx="130" cy="82" r="3" fill="#f59e0b"/>
+            <text x="137" y="85" fill="#f59e0b" font-size="11" font-weight="bold">O (R)</text>
+          </svg>`;
+        case "vector_parallelogram":
+          return `<svg width="280" height="135" viewBox="0 0 280 135">
+            <defs>
+              <marker id="arB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38bdf8"/></marker>
+              <marker id="arG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#10b981"/></marker>
+              <marker id="arY" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#fbbf24"/></marker>
+            </defs>
+            <line x1="100" y1="30" x2="228" y2="30" stroke="#475569" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <line x1="178" y1="105" x2="228" y2="30" stroke="#475569" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <line x1="48" y1="105" x2="174" y2="105" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arB)"/>
+            <line x1="48" y1="105" x2="97" y2="33" stroke="#10b981" stroke-width="2.5" marker-end="url(#arG)"/>
+            <line x1="48" y1="105" x2="222" y2="32" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arY)"/>
+            <text x="32" y="114" fill="#fff" font-weight="bold">A</text>
+            <text x="182" y="116" fill="#38bdf8" font-weight="bold">D</text>
+            <text x="88" y="23" fill="#10b981" font-weight="bold">B</text>
+            <text x="234" y="34" fill="#fbbf24" font-weight="bold">C</text>
+          </svg>`;
+        case "box_plot":
+          return `<svg width="340" height="125" viewBox="0 0 340 125">
+            <line x1="25" y1="62" x2="315" y2="62" stroke="#64748b" stroke-width="2"/>
+            <line x1="25" y1="52" x2="25" y2="72" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="315" y1="52" x2="315" y2="72" stroke="#fb7185" stroke-width="2"/>
+            <line x1="65" y1="62" x2="105" y2="62" stroke="#e2e8f0" stroke-width="2"/>
+            <line x1="225" y1="62" x2="275" y2="62" stroke="#e2e8f0" stroke-width="2"/>
+            <line x1="65" y1="54" x2="65" y2="70" stroke="#e2e8f0" stroke-width="2.5"/>
+            <line x1="275" y1="54" x2="275" y2="70" stroke="#e2e8f0" stroke-width="2.5"/>
+            <rect x="105" y="42" width="120" height="40" rx="4" fill="rgba(99,102,241,0.35)" stroke="#818cf8" stroke-width="2.5"/>
+            <line x1="160" y1="42" x2="160" y2="82" stroke="#ef4444" stroke-width="3"/>
+            <circle cx="14" cy="62" r="4.5" fill="none" stroke="#fb7185" stroke-width="2"/>
+            <circle cx="328" cy="62" r="4.5" fill="none" stroke="#fb7185" stroke-width="2"/>
+            <text x="105" y="102" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">Q₁</text>
+            <text x="160" y="102" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">Me</text>
+            <text x="225" y="102" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">Q₃</text>
+            <text x="165" y="28" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">ΔQ = Q₃ - Q₁ (50% dữ liệu giữa)</text>
+          </svg>`;
+        case "parabola_vertex":
+          return `<svg width="260" height="150" viewBox="0 0 260 150">
+            <line x1="20" y1="125" x2="245" y2="125" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="75" y1="142" x2="75" y2="12" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="145" y1="12" x2="145" y2="140" stroke="#f59e0b" stroke-dasharray="5,4" stroke-width="1.8"/>
+            <path d="M 85,20 Q 145,175 205,20" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="145" cy="98" r="4.5" fill="#fbbf24"/>
+            <text x="155" y="103" fill="#fbbf24" font-size="12" font-weight="bold">Đỉnh I</text>
+            <text x="152" y="28" fill="#f59e0b" font-size="11" font-weight="bold">Trục đối xứng</text>
+            <text x="195" y="42" fill="#38bdf8" font-size="12" font-weight="bold">a &gt; 0</text>
+          </svg>`;
+        case "sign_chart":
+          return `<svg width="320" height="90" viewBox="0 0 320 90">
+            <rect x="10" y="10" width="300" height="70" rx="8" fill="#11192b" stroke="#24334f" stroke-width="1.5"/>
+            <line x1="65" y1="10" x2="65" y2="80" stroke="#24334f" stroke-width="1.5"/>
+            <line x1="10" y1="44" x2="310" y2="44" stroke="#24334f" stroke-width="1.5"/>
+            <text x="36" y="33" fill="#94a3b8" font-size="13" font-weight="bold" text-anchor="middle">x</text>
+            <text x="36" y="67" fill="#94a3b8" font-size="12" font-weight="bold" text-anchor="middle">f(x)</text>
+            <text x="85" y="32" fill="#e2e8f0" font-size="12">-∞</text>
+            <text x="135" y="32" fill="#fbbf24" font-size="13" font-weight="bold">x₁</text>
+            <text x="225" y="32" fill="#fbbf24" font-size="13" font-weight="bold">x₂</text>
+            <text x="282" y="32" fill="#e2e8f0" font-size="12">+∞</text>
+            <text x="140" y="67" fill="#fbbf24" font-size="12" font-weight="bold">0</text>
+            <text x="230" y="67" fill="#fbbf24" font-size="12" font-weight="bold">0</text>
+            <text x="102" y="67" fill="#6ee7b7" font-size="11" font-weight="bold">cùng a</text>
+            <text x="184" y="67" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">trái a</text>
+            <text x="255" y="67" fill="#6ee7b7" font-size="11" font-weight="bold">cùng a</text>
+          </svg>`;
+        case "line_vectors":
+          return `<svg width="290" height="135" viewBox="0 0 290 135">
+            <defs>
+              <marker id="arN" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#f43f5e"/></marker>
+              <marker id="arU" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#10b981"/></marker>
+            </defs>
+            <line x1="25" y1="95" x2="265" y2="55" stroke="#818cf8" stroke-width="2.5"/>
+            <line x1="120" y1="79" x2="108" y2="18" stroke="#f43f5e" stroke-width="2.8" marker-end="url(#arN)"/>
+            <line x1="160" y1="54" x2="232" y2="42" stroke="#10b981" stroke-width="2.8" marker-end="url(#arU)"/>
+            <text x="122" y="25" fill="#f43f5e" font-size="13" font-weight="bold">n (VTPT ⊥ Δ)</text>
+            <text x="190" y="34" fill="#10b981" font-size="13" font-weight="bold">u (VTCP // Δ)</text>
+            <text x="32" y="118" fill="#818cf8" font-size="13" font-weight="bold">Đường thẳng Δ</text>
+          </svg>`;
+        case "dist_point_line":
+          return `<svg width="260" height="140" viewBox="0 0 260 140">
+            <line x1="25" y1="110" x2="235" y2="75" stroke="#818cf8" stroke-width="2.5"/>
+            <line x1="125" y1="24" x2="136" y2="91" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <circle cx="125" cy="24" r="4.5" fill="#38bdf8"/>
+            <circle cx="136" cy="91" r="4" fill="#f59e0b"/>
+            <text x="136" y="27" fill="#38bdf8" font-size="12" font-weight="bold">M(x₀; y₀)</text>
+            <text x="144" y="106" fill="#f59e0b" font-size="12" font-weight="bold">H</text>
+            <text x="72" y="62" fill="#f59e0b" font-size="12" font-weight="bold">d(M, Δ)</text>
+            <text x="188" y="104" fill="#818cf8" font-size="12" font-weight="bold">Δ: ax+by+c=0</text>
+          </svg>`;
+        case "conic_elip":
+          return `<svg width="280" height="140" viewBox="0 0 280 140">
+            <line x1="18" y1="70" x2="262" y2="70" stroke="#475569" stroke-width="1.5"/>
+            <line x1="140" y1="12" x2="140" y2="128" stroke="#475569" stroke-width="1.5"/>
+            <ellipse cx="140" cy="70" rx="95" ry="48" fill="rgba(99,102,241,0.16)" stroke="#818cf8" stroke-width="2.5"/>
+            <circle cx="78" cy="70" r="4" fill="#fbbf24"/>
+            <circle cx="202" cy="70" r="4" fill="#fbbf24"/>
+            <circle cx="185" cy="28" r="4" fill="#10b981"/>
+            <line x1="78" y1="70" x2="185" y2="28" stroke="#10b981" stroke-dasharray="4,2" stroke-width="1.8"/>
+            <line x1="202" y1="70" x2="185" y2="28" stroke="#10b981" stroke-dasharray="4,2" stroke-width="1.8"/>
+            <text x="58" y="88" fill="#fbbf24" font-size="11" font-weight="bold">F₁(-c;0)</text>
+            <text x="185" y="88" fill="#fbbf24" font-size="11" font-weight="bold">F₂(c;0)</text>
+            <text x="190" y="23" fill="#6ee7b7" font-size="11" font-weight="bold">M</text>
+            <text x="239" y="65" fill="#94a3b8" font-size="11">a</text>
+            <text x="145" y="19" fill="#94a3b8" font-size="11">b</text>
+          </svg>`;
+        case "conic_parabol":
+          return `<svg width="270" height="145" viewBox="0 0 270 145">
+            <line x1="20" y1="72" x2="255" y2="72" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="110" y1="12" x2="110" y2="132" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="65" y1="14" x2="65" y2="130" stroke="#10b981" stroke-dasharray="5,4" stroke-width="2"/>
+            <path d="M 225,18 Q 0,72 225,126" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+            <circle cx="155" cy="72" r="4.5" fill="#38bdf8"/>
+            <text x="140" y="92" fill="#38bdf8" font-size="11" font-weight="bold">F(p/2; 0)</text>
+            <text x="26" y="30" fill="#10b981" font-size="11" font-weight="bold">Δ: x = -p/2</text>
+          </svg>`;
+        default:
+          return "";
+      }
+    }
+
+    /* ==============================================================
+       5. NGÂN HÀNG 60 CÂU HỎI CÔNG THỨC & QUY TẮC (27 BÀI TOÁN 10)
+          100% tập trung nhớ công thức, điều kiện, kí hiệu & bẫy sai
+          KHÔNG chú trọng tính toán số liệu!
+       ============================================================== */
+    const FORMULA_QUESTION_BANK = [
+      // === CHỦ ĐỀ 1: MỆNH ĐỀ & TẬP HỢP (Bài 1–2) ===
+      { id: 1, ch: "CH1", lesson: "Bài 1", category: "Mệnh đề", qType: "Phủ định & Kí hiệu", level: "Nhận biết",
+        question: "Phủ định của mệnh đề \"$\\forall x \\in \\mathbb{R},\\ P(x) > 0$\" là mệnh đề nào sau đây?",
+        options: {
+          A: "$\\exists x \\in \\mathbb{R},\\ P(x) \\le 0$",
+          B: "$\\exists x \\in \\mathbb{R},\\ P(x) < 0$",
+          C: "$\\forall x \\in \\mathbb{R},\\ P(x) \\le 0$",
+          D: "$\\exists x \\in \\mathbb{R},\\ P(x) = 0$"
+        }, answer: "A",
+        explanation: "Phủ định của lượng từ $\\forall$ là $\\exists$, đồng thời phủ định dấu $>$ là $\\le$.",
+        tip: "Mẹo nhớ: Đổi $\\forall \\leftrightarrow \\exists$, và đổi chiều bất đẳng thức (có bằng $\\leftrightarrow$ không bằng)."
+      },
+      { id: 2, ch: "CH1", lesson: "Bài 1", category: "Mệnh đề", qType: "Thuật ngữ định lí", level: "Nhận biết",
+        question: "Trong mệnh đề kéo theo $P \\Rightarrow Q$ (với $P \\Rightarrow Q$ là định lí đúng), phát biểu nào sau đây **đúng**?",
+        options: {
+          A: "$P$ là điều kiện đủ để có $Q$, và $Q$ là điều kiện cần để có $P$",
+          B: "$P$ là điều kiện cần để có $Q$, và $Q$ là điều kiện đủ để có $P$",
+          C: "$P$ là điều kiện cần và đủ để có $Q$",
+          D: "Mệnh đề đảo $Q \\Rightarrow P$ luôn luôn đúng"
+        }, answer: "A",
+        explanation: "Với $P \\Rightarrow Q$: $P$ đứng trước là giả thiết (điều kiện ĐỦ), $Q$ đứng sau là kết luận (điều kiện CẦN). Mệnh đề đảo không nhất thiết đúng.",
+        tip: "Thần chú từ Infographic: \"ĐỦ $\\Rightarrow$ CẦN\"!"
+      },
+      { id: 3, ch: "CH1", lesson: "Bài 1", category: "Mệnh đề", qType: "Bẫy thường gặp", level: "Nhận biết",
+        question: "Mệnh đề kéo theo $P \\Rightarrow Q$ chỉ **SAI** trong duy nhất trường hợp nào?",
+        options: {
+          A: "$P$ đúng và $Q$ sai",
+          B: "$P$ sai và $Q$ đúng",
+          C: "$P$ sai và $Q$ sai",
+          D: "$P$ đúng và $Q$ đúng"
+        }, answer: "A",
+        explanation: "Một phát biểu \"Nếu $P$ thì $Q$\" chỉ sai khi giả thiết $P$ đúng nhưng kết luận $Q$ lại sai.",
+        tip: "Còn lại cả 3 trường hợp (đúng→đúng, sai→đúng, sai→sai) đều cho mệnh đề kéo theo ĐÚNG."
+      },
+      { id: 4, ch: "CH1", lesson: "Bài 2", category: "Tập hợp", qType: "Công thức phép toán", level: "Nhận biết", svgType: "venn_intersect",
+        question: "Theo định nghĩa, tập hợp giao $S \\cap T$ được xác định bởi công thức nào?",
+        options: {
+          A: "$S \\cap T = \\{x \\mid x \\in S \\text{ và } x \\in T\\}$",
+          B: "$S \\cap T = \\{x \\mid x \\in S \\text{ hoặc } x \\in T\\}$",
+          C: "$S \\cap T = \\{x \\mid x \\in S \\text{ và } x \\notin T\\}$",
+          D: "$S \\cap T = \\{x \\mid x \\notin S \\text{ và } x \\in T\\}$"
+        }, answer: "A",
+        explanation: "Giao ($\\cap$) lấy các phần tử chung thuộc CẢ $S$ VÀ $T$. (Còn \"hoặc\" là phép Hợp $\\cup$).",
+        tip: "Từ khóa: Giao = VÀ ($\\cap$), Hợp = HOẶC ($\\cup$), Hiệu = THUỘC S KHÔNG THUỘC T ($\\setminus$)."
+      },
+      { id: 5, ch: "CH1", lesson: "Bài 2", category: "Tập hợp", qType: "Công thức đếm", level: "Thông hiểu",
+        question: "Với hai tập hợp hữu hạn $A$ và $B$ bất kì, công thức tính số phần tử $n(A \\cup B)$ là:",
+        options: {
+          A: "$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$",
+          B: "$n(A \\cup B) = n(A) + n(B) + n(A \\cap B)$",
+          C: "$n(A \\cup B) = n(A) + n(B)$",
+          D: "$n(A \\cup B) = n(A) - n(B) + n(A \\cap B)$"
+        }, answer: "A",
+        explanation: "Khi cộng $n(A) + n(B)$, phần giao $A \\cap B$ bị đếm lặp 2 lần nên phải trừ bớt $n(A \\cap B)$.",
+        tip: "Chỉ được bỏ $-n(A \\cap B)$ khi $A$ và $B$ rời nhau ($A \\cap B = \\emptyset$)."
+      },
+      { id: 6, ch: "CH1", lesson: "Bài 2", category: "Tập hợp", qType: "Điều kiện áp dụng", level: "Nhận biết", svgType: "venn_diff",
+        question: "Khi nào ta được viết phần bù $C_S T = S \\setminus T$? Và khẳng định nào về tập rỗng là đúng?",
+        options: {
+          A: "Khi $T \\subset S$; và $\\emptyset \\subset S$ với mọi tập $S$",
+          B: "Khi $S \\subset T$; và $\\emptyset = \\{\\emptyset\\}$",
+          C: "Với mọi hai tập bất kì; và $\\emptyset \\in S$",
+          D: "Khi $S \\cap T = \\emptyset$; và $\\emptyset$ có 1 phần tử"
+        }, answer: "A",
+        explanation: "Phần bù $C_S T$ chỉ xác định khi $T \\subset S$. Tập rỗng $\\emptyset$ không có phần tử nào, luôn là tập con của mọi tập $S$ và $\\emptyset \\ne \\{\\emptyset\\}$.",
+        tip: "Bẫy thường gặp: $\\emptyset$ không viết trong ngoặc nhọn!"
+      },
+
+      // === CHỦ ĐỀ 2: BPT & HỆ BPT BẬC NHẤT 2 ẨN (Bài 3–4) ===
+      { id: 7, ch: "CH2", lesson: "Bài 3", category: "BPT bậc nhất hai ẩn", qType: "Nhận diện dạng", level: "Nhận biết",
+        question: "Dạng tổng quát của bất phương trình bậc nhất hai ẩn $x, y$ là $ax + by \\le c$ (hoặc $<, >, \\ge$) với điều kiện nào?",
+        options: {
+          A: "$a, b$ không đồng thời bằng $0$",
+          B: "$a \\ne 0$ và $b \\ne 0$",
+          C: "$c \\ne 0$ và $a, b > 0$",
+          D: "$a + b \\ne 0$"
+        }, answer: "A",
+        explanation: "Chỉ cần $a$ và $b$ không đồng thời bằng $0$ (tức $a^2+b^2 > 0$). Một trong hai hệ số vẫn có thể bằng $0$ (như $x \\ge 0$ hay $y \\le 2$).",
+        tip: "Ẩn $x, y$ phải ở bậc $1$ (không chứa $x^2, y^2, xy$)."
+      },
+      { id: 8, ch: "CH2", lesson: "Bài 3", category: "BPT bậc nhất hai ẩn", qType: "Quy tắc vẽ miền", level: "Nhận biết",
+        question: "Khi biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn trên $Oxy$, quy tắc vẽ đường thẳng bờ $d$ là gì?",
+        options: {
+          A: "Dấu $\\le, \\ge$ vẽ nét liền (lấy biên); dấu $<, >$ vẽ nét đứt (bỏ biên)",
+          B: "Dấu $\\le, \\ge$ vẽ nét đứt; dấu $<, >$ vẽ nét liền",
+          C: "Luôn vẽ nét liền trong mọi trường hợp",
+          D: "Chỉ cần thử điểm nằm trên chính đường thẳng bờ $d$"
+        }, answer: "A",
+        explanation: "Có dấu bằng ($\\le, \\ge$) là lấy cả bờ $d$ nên vẽ nét liền; không có dấu bằng ($<, >$) thì bỏ bờ nên vẽ nét đứt.",
+        tip: "Lưu ý sống còn: Điểm thử $M_0$ bắt buộc KHÔNG được thuộc đường thẳng bờ $d$."
+      },
+      { id: 9, ch: "CH2", lesson: "Bài 4", category: "Hệ BPT 2 ẩn", qType: "Bản chất khái niệm", level: "Nhận biết",
+        question: "Miền nghiệm của một hệ bất phương trình bậc nhất hai ẩn là gì?",
+        options: {
+          A: "Giao các miền nghiệm của từng bất phương trình trong hệ",
+          B: "Hợp các miền nghiệm của từng bất phương trình trong hệ",
+          C: "Hiệu giữa miền nghiệm thứ nhất và miền nghiệm thứ hai",
+          D: "Chỉ là tập hợp các đỉnh của đa giác tạo bởi các đường bờ"
+        }, answer: "A",
+        explanation: "Một cặp $(x_0; y_0)$ là nghiệm của hệ khi nó ĐỒNG THỜI thỏa mãn tất cả các bất phương trình trong hệ $\\implies$ lấy GIAO (phần không bị gạch bỏ).",
+        tip: "Trên thực tế, điều kiện biến số lượng thường kèm theo $x \\ge 0, y \\ge 0$."
+      },
+      { id: 10, ch: "CH2", lesson: "Bài 4", category: "Hệ BPT 2 ẩn", qType: "Định lí tối ưu", level: "Nhận biết",
+        question: "Giá trị lớn nhất (GTLN) hoặc nhỏ nhất (GTNN) của biểu thức $F(x; y) = ax + by$ trên một miền đa giác (bị chặn) luôn đạt được tại đâu?",
+        options: {
+          A: "Tại một trong các đỉnh của miền đa giác đó",
+          B: "Tại tâm đối xứng của miền đa giác đó",
+          C: "Tại trung điểm của cạnh dài nhất của đa giác",
+          D: "Tại điểm nằm sâu ở chính giữa miền đa giác"
+        }, answer: "A",
+        explanation: "Định lí quy hoạch tuyến tính: $F(x;y) = ax+by$ trên miền đa giác lồi chỉ cần thay tọa độ từng đỉnh để so sánh tìm Max/Min.",
+        tip: "Quy trình: Lập hệ → Xác định đỉnh → Thay $F$ vào từng đỉnh → So sánh."
+      },
+
+      // === CHỦ ĐỀ 3: HỆ THỨC LƯỢNG TRONG TAM GIÁC (Bài 5–6) ===
+      { id: 11, ch: "CH3", lesson: "Bài 5", category: "GTLG 0° đến 180°", qType: "Định nghĩa cơ bản", level: "Nhận biết", svgType: "unit_circle",
+        question: "Với góc $\\alpha\\ (0^\\circ \\le \\alpha \\le 180^\\circ)$ ứng với điểm $M(x_0; y_0)$ trên nửa đường tròn đơn vị, cặp công thức nào **đúng**?",
+        options: {
+          A: "$\\sin\\alpha = y_0,\\ \\cos\\alpha = x_0,\\ \\tan\\alpha = \\dfrac{y_0}{x_0}\\ (x_0 \\ne 0)$",
+          B: "$\\sin\\alpha = x_0,\\ \\cos\\alpha = y_0,\\ \\tan\\alpha = \\dfrac{x_0}{y_0}\\ (y_0 \\ne 0)$",
+          C: "$\\sin\\alpha = y_0,\\ \\cos\\alpha = x_0,\\ \\cot\\alpha = \\dfrac{y_0}{x_0}\\ (x_0 \\ne 0)$",
+          D: "$\\sin\\alpha = -y_0,\\ \\cos\\alpha = -x_0,\\ \\tan\\alpha = \\dfrac{y_0}{x_0}$"
+        }, answer: "A",
+        explanation: "Tung độ $y_0$ là $\\sin\\alpha$, hoành độ $x_0$ là $\\cos\\alpha$. Do đó $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{y_0}{x_0}$ ($\\alpha \\ne 90^\\circ$).",
+        tip: "Mẹo nhớ bất hủ: \"Cos đứng ngang ($x_0$ – hoành), Sin đứng dọc ($y_0$ – tung)\"."
+      },
+      { id: 12, ch: "CH3", lesson: "Bài 5", category: "GTLG 0° đến 180°", qType: "Hai góc bù nhau", level: "Nhận biết",
+        question: "Với hai góc bù nhau $\\alpha$ và $180^\\circ - \\alpha$, khẳng định nào sau đây là **đúng**?",
+        options: {
+          A: "$\\sin(180^\\circ - \\alpha) = \\sin\\alpha$, còn $\\cos, \\tan, \\cot$ đều đổi dấu",
+          B: "$\\cos(180^\\circ - \\alpha) = \\cos\\alpha$, còn $\\sin, \\tan, \\cot$ đều đổi dấu",
+          C: "Cả bốn giá trị $\\sin, \\cos, \\tan, \\cot$ đều giữ nguyên dấu",
+          D: "Cả bốn giá trị $\\sin, \\cos, \\tan, \\cot$ đều đổi dấu"
+        }, answer: "A",
+        explanation: "Trên nửa đường tròn đơn vị, $M(x_0; y_0)$ và $M'(-x_0; y_0)$ đối xứng qua $Oy$: cùng tung độ nên $\\sin$ bằng nhau, ngược hoành độ nên $\\cos, \\tan, \\cot$ đối nhau.",
+        tip: "Thần chú: \"Sin bù\" (hai góc bù nhau chỉ có sin bằng nhau!)."
+      },
+      { id: 13, ch: "CH3", lesson: "Bài 5", category: "GTLG 0° đến 180°", qType: "Hai góc phụ nhau", level: "Nhận biết",
+        question: "Với hai góc phụ nhau $\\alpha$ và $90^\\circ - \\alpha$ ($0^\\circ < \\alpha < 90^\\circ$), bộ công thức nào **sai**?",
+        options: {
+          A: "$\\sin(90^\\circ - \\alpha) = -\\cos\\alpha$",
+          B: "$\\sin(90^\\circ - \\alpha) = \\cos\\alpha$",
+          C: "$\\tan(90^\\circ - \\alpha) = \\cot\\alpha$",
+          D: "$\\cot(90^\\circ - \\alpha) = \\tan\\alpha$"
+        }, answer: "A",
+        explanation: "Hai góc phụ nhau \"bắt chéo nhau\" và đều dương: $\\sin(90^\\circ - \\alpha) = \\cos\\alpha$, $\\cos(90^\\circ - \\alpha) = \\sin\\alpha$, $\\tan \\leftrightarrow \\cot$.",
+        tip: "Thần chú: \"Phụ chéo\" — không có dấu trừ!"
+      },
+      { id: 14, ch: "CH3", lesson: "Bài 5", category: "GTLG 0° đến 180°", qType: "Dấu giá trị lượng giác", level: "Nhận biết",
+        question: "Khi góc $\\alpha$ là góc tù ($90^\\circ < \\alpha < 180^\\circ$), phát biểu nào về dấu là **đúng**?",
+        options: {
+          A: "Chỉ có $\\sin\\alpha > 0$, còn $\\cos\\alpha < 0,\\ \\tan\\alpha < 0,\\ \\cot\\alpha < 0$",
+          B: "Chỉ có $\\cos\\alpha > 0$, còn $\\sin\\alpha < 0,\\ \\tan\\alpha < 0,\\ \\cot\\alpha < 0$",
+          C: "$\\sin\\alpha > 0$ và $\\tan\\alpha > 0$, còn $\\cos\\alpha < 0$",
+          D: "Tất cả $\\sin, \\cos, \\tan, \\cot$ đều âm"
+        }, answer: "A",
+        explanation: "Ở nửa đường tròn bên trái trục tung ($x_0 < 0, y_0 > 0$), nên chỉ có $\\sin\\alpha = y_0 > 0$, còn lại đều mang dấu âm.",
+        tip: "Nhìn hình Infographic: Góc tù → CHỈ CÓ $\\sin\\alpha > 0$!"
+      },
+      { id: 15, ch: "CH3", lesson: "Bài 6", category: "Định lí Côsin", qType: "Nhận diện công thức", level: "Nhận biết", svgType: "triangle_rules",
+        question: "Trong tam giác $ABC$ có cạnh $a, b, c$ đối diện góc $A, B, C$, công thức **Định lí Côsin** đúng là:",
+        options: {
+          A: "$a^2 = b^2 + c^2 - 2bc\\cos A$",
+          B: "$a^2 = b^2 + c^2 + 2bc\\cos A$",
+          C: "$a^2 = b^2 + c^2 - bc\\cos A$",
+          D: "$a^2 = b^2 + c^2 - 2bc\\sin A$"
+        }, answer: "A",
+        explanation: "Bình phương một cạnh bằng tổng bình phương hai cạnh kia TRỪ đi hai lần tích chúng nhân côsin góc xen giữa.",
+        tip: "Dùng Định lí Côsin khi biết 2 cạnh + góc xen giữa, hoặc biết 3 cạnh (tìm góc)."
+      },
+      { id: 16, ch: "CH3", lesson: "Bài 6", category: "Định lí Côsin", qType: "Hệ quả tính góc", level: "Nhận biết",
+        question: "Hệ quả của Định lí Côsin để tính $\\cos A$ theo ba cạnh $a, b, c$ là:",
+        options: {
+          A: "$\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$",
+          B: "$\\cos A = \\dfrac{b^2 + c^2 + a^2}{2bc}$",
+          C: "$\\cos A = \\dfrac{a^2 - b^2 - c^2}{2bc}$",
+          D: "$\\cos A = \\dfrac{b^2 + c^2 - a^2}{bc}$"
+        }, answer: "A",
+        explanation: "Chuyển vế từ $a^2 = b^2 + c^2 - 2bc\\cos A$ ta được $\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$.",
+        tip: "Mẹo nhớ: Cạnh đối diện góc cần tìm ($a$) luôn đứng sau dấu TRỪ."
+      },
+      { id: 17, ch: "CH3", lesson: "Bài 6", category: "Định lí Sin", qType: "Nhận diện công thức", level: "Nhận biết", svgType: "triangle_rules",
+        question: "Cho tam giác $ABC$ có bán kính đường tròn ngoại tiếp $R$. Công thức **Định lí Sin** đúng là:",
+        options: {
+          A: "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$",
+          B: "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = R$",
+          C: "$\\dfrac{a}{\\cos A} = \\dfrac{b}{\\cos B} = \\dfrac{c}{\\cos C} = 2R$",
+          D: "$a\\sin A = b\\sin B = c\\sin C = 2R$"
+        }, answer: "A",
+        explanation: "Tỉ số giữa một cạnh và $\\sin$ góc đối diện bằng ĐƯỜNG KÍNH đường tròn ngoại tiếp ($2R$).",
+        tip: "Dùng Định lí Sin khi biết 2 góc + 1 cạnh, hoặc đề có bán kính $R$."
+      },
+      { id: 18, ch: "CH3", lesson: "Bài 6", category: "Diện tích tam giác", qType: "Bẫy thường gặp", level: "Thông hiểu",
+        question: "Trong bản đồ 4 công thức tính diện tích tam giác $ABC$ (với $p$ là nửa chu vi, $R, r$ là bán kính ngoại/nội tiếp), công thức nào sau đây **SAI**?",
+        options: {
+          A: "$S = \\dfrac{abc}{2R}$",
+          B: "$S = \\dfrac{1}{2}bc\\sin A$",
+          C: "$S = \\sqrt{p(p-a)(p-b)(p-c)}$",
+          D: "$S = p \\cdot r$"
+        }, answer: "A",
+        explanation: "Công thức đúng theo bán kính ngoại tiếp phải chia cho $4R$: $S = \\dfrac{abc}{4R}$, không phải $2R$.",
+        tip: "Nhớ trọn bộ 4 công thức: $\\frac{1}{2}bc\\sin A$, Heron, $pr$, $\\frac{abc}{4R}$."
+      },
+
+      // === CHỦ ĐỀ 4: VECTƠ & TỌA ĐỘ PHẲNG (Bài 7–11) ===
+      { id: 19, ch: "CH4", lesson: "Bài 7", category: "Khái niệm vectơ", qType: "Định nghĩa cơ bản", level: "Nhận biết",
+        question: "Hai vectơ $\\vec{a}$ và $\\vec{b}$ bằng nhau ($\\vec{a} = \\vec{b}$) khi và chỉ khi:",
+        options: {
+          A: "Chúng cùng hướng và có cùng độ dài ($|\\vec{a}| = |\\vec{b}|$)",
+          B: "Chúng cùng phương và có cùng độ dài",
+          C: "Chúng có giá song song hoặc trùng nhau",
+          D: "Chúng có chung điểm đầu và cùng độ dài"
+        }, answer: "A",
+        explanation: "Hai vectơ cùng phương có thể ngược hướng! Để bằng nhau bắt buộc phải CÙNG HƯỚNG và CÙNG ĐỘ DÀI.",
+        tip: "Cần xét cùng phương trước → mới xét cùng hướng / ngược hướng."
+      },
+      { id: 20, ch: "CH4", lesson: "Bài 7", category: "Khái niệm vectơ", qType: "Tính chất đặc biệt", level: "Nhận biết",
+        question: "Khẳng định nào sau đây về vectơ-không ($\\vec{0}$) và điều kiện thẳng hàng là **đúng**?",
+        options: {
+          A: "$\\vec{0}$ cùng hướng với mọi vectơ; $A, B, C$ thẳng hàng $\\iff \\vec{AB}, \\vec{AC}$ cùng phương",
+          B: "$\\vec{0}$ không cùng phương với bất kì vectơ nào",
+          C: "$|\\vec{0}| = 1$ và có hướng bất kì",
+          D: "$A, B, C$ thẳng hàng khi và chỉ khi $|\\vec{AB}| = |\\vec{AC}|$"
+        }, answer: "A",
+        explanation: "Quy ước: $\\vec{0}$ có độ dài $0$ và cùng phương, cùng hướng với mọi vectơ. Ba điểm phân biệt thẳng hàng $\\iff$ hai vectơ tạo bởi chúng cùng phương.",
+        tip: "Kí hiệu: $\\vec{AA} = \\vec{BB} = \\vec{0}$."
+      },
+      { id: 21, ch: "CH4", lesson: "Bài 8", category: "Tổng và hiệu vectơ", qType: "Quy tắc cộng & HBH", level: "Nhận biết", svgType: "vector_parallelogram",
+        question: "Với quy tắc ba điểm (cộng) và quy tắc hình bình hành $ABCD$, cặp đẳng thức nào **đúng**?",
+        options: {
+          A: "$\\vec{AB} + \\vec{BC} = \\vec{AC}$ và $\\vec{AB} + \\vec{AD} = \\vec{AC}$",
+          B: "$\\vec{AB} + \\vec{BC} = \\vec{CA}$ và $\\vec{AB} + \\vec{AD} = \\vec{BD}$",
+          C: "$\\vec{AB} + \\vec{AC} = \\vec{BC}$ và $\\vec{AB} + \\vec{AD} = \\vec{AC}$",
+          D: "$\\vec{AB} + \\vec{BC} = \\vec{AC}$ và $\\vec{AB} + \\vec{BC} = \\vec{BD}$"
+        }, answer: "A",
+        explanation: "Nối đuôi: $\\vec{AB} + \\vec{BC} = \\vec{AC}$. Chung gốc trong hình bình hành $ABCD$: $\\vec{AB} + \\vec{AD} = \\vec{AC}$ (đường chéo từ $A$).",
+        tip: "Cộng nối đuôi = bỏ chữ ở giữa ($B$); Hình bình hành = ra đường chéo."
+      },
+      { id: 22, ch: "CH4", lesson: "Bài 8", category: "Tổng và hiệu vectơ", qType: "Quy tắc hiệu", level: "Nhận biết",
+        question: "Với ba điểm $O, M, N$ bất kì, quy tắc hiệu của hai vectơ chung gốc $O$ là:",
+        options: {
+          A: "$\\vec{ON} - \\vec{OM} = \\vec{MN}$",
+          B: "$\\vec{ON} - \\vec{OM} = \\vec{NM}$",
+          C: "$\\vec{OM} - \\vec{ON} = \\vec{MN}$",
+          D: "$\\vec{ON} - \\vec{OM} = \\vec{OM} + \\vec{ON}$"
+        }, answer: "A",
+        explanation: "Quy tắc hiệu (chèn điểm chung gốc $O$): $\\vec{MN} = \\vec{ON} - \\vec{OM}$.",
+        tip: "Thần chú: \"Sau trừ Trước\" — điểm đầu là chữ bị trừ ($M$), điểm cuối là chữ đứng trước ($N$)."
+      },
+      { id: 23, ch: "CH4", lesson: "Bài 8", category: "Trung điểm & Trọng tâm", qType: "Đẳng thức kinh điển", level: "Nhận biết",
+        question: "Nếu $I$ là trung điểm đoạn $AB$ và $G$ là trọng tâm tam giác $ABC$, cặp hệ thức nào sau đây **đúng**?",
+        options: {
+          A: "$\\vec{IA} + \\vec{IB} = \\vec{0}$ và $\\vec{GA} + \\vec{GB} + \\vec{GC} = \\vec{0}$",
+          B: "$\\vec{IA} = \\vec{IB}$ và $\\vec{GA} + \\vec{GB} = \\vec{GC}$",
+          C: "$\\vec{IA} + \\vec{IB} = \\vec{AB}$ và $\\vec{GA} + \\vec{GB} + \\vec{GC} = \\vec{0}$",
+          D: "$\\vec{IA} - \\vec{IB} = \\vec{0}$ và $\\vec{GA} + \\vec{GB} + \\vec{GC} = 3\\vec{0}$"
+        }, answer: "A",
+        explanation: "Vì $I$ là trung điểm $AB$ nên $\\vec{IA}$ và $\\vec{IB}$ đối nhau ($\\vec{IA}+\\vec{IB}=\\vec{0}$). Với trọng tâm $G$: $\\vec{GA}+\\vec{GB}+\\vec{GC}=\\vec{0}$.",
+        tip: "Mở rộng với điểm $O$ tùy ý: $\\vec{OA}+\\vec{OB}=2\\vec{OI}$ và $\\vec{OA}+\\vec{OB}+\\vec{OC}=3\\vec{OG}$."
+      },
+      { id: 24, ch: "CH4", lesson: "Bài 9", category: "Tích số với vectơ", qType: "Bẫy thường gặp", level: "Nhận biết",
+        question: "Cho $k \\in \\mathbb{R},\\ \\vec{a} \\ne \\vec{0}$. Khẳng định nào sau đây là **SAI**?",
+        options: {
+          A: "Nếu $\\vec{a} = k\\vec{b}$ thì ta viết được tỉ số $\\dfrac{\\vec{a}}{\\vec{b}} = k$",
+          B: "Nếu $k > 0$ thì $k\\vec{a}$ cùng hướng với $\\vec{a}$",
+          C: "Nếu $k < 0$ thì $k\\vec{a}$ ngược hướng với $\\vec{a}$",
+          D: "Độ dài luôn là $|k\\vec{a}| = |k|\\cdot|\\vec{a}|$"
+        }, answer: "A",
+        explanation: "Lưu ý cực kỳ quan trọng từ Infographic: Trong Toán học KHÔNG CÓ phép chia cho vectơ! Tuyệt đối không viết $\\dfrac{\\vec{a}}{\\vec{b}}$.",
+        tip: "Chỉ được viết $\\vec{a} = k\\vec{b}$ ($k \\in \\mathbb{R}$)!"
+      },
+      { id: 25, ch: "CH4", lesson: "Bài 9", category: "Tích số với vectơ", qType: "Định lí phân tích", level: "Thông hiểu",
+        question: "Cho hai vectơ không cùng phương $\\vec{a}$ và $\\vec{b}$. Mọi vectơ $\\vec{u}$ trong mặt phẳng được phân tích như thế nào?",
+        options: {
+          A: "Duy nhất một cặp số thực $(x; y)$ sao cho $\\vec{u} = x\\vec{a} + y\\vec{b}$",
+          B: "Có vô số cặp số thực $(x; y)$ sao cho $\\vec{u} = x\\vec{a} + y\\vec{b}$",
+          C: "Chỉ phân tích được khi $\\vec{a} \\perp \\vec{b}$",
+          D: "Chỉ phân tích được thành $\\vec{u} = x\\vec{a}$ hoặc $\\vec{u} = y\\vec{b}$"
+        }, answer: "A",
+        explanation: "Chỉ cần $\\vec{a}$ và $\\vec{b}$ KHÔNG cùng phương thì mọi vectơ $\\vec{u}$ đều biểu diễn DUY NHẤT qua cặp số thực $(x; y)$: $\\vec{u} = x\\vec{a} + y\\vec{b}$.",
+        tip: "Khi $\\vec{a}=\\vec{i}, \\vec{b}=\\vec{j}$, cặp $(x;y)$ chính là tọa độ của $\\vec{u}$!"
+      },
+      { id: 26, ch: "CH4", lesson: "Bài 10", category: "Tọa độ vectơ", qType: "Công thức tọa độ", level: "Nhận biết",
+        question: "Cho $M(x_M; y_M)$ và $N(x_N; y_N)$. Công thức đúng cho tọa độ $\\vec{MN}$ và khoảng cách $MN$ là:",
+        options: {
+          A: "$\\vec{MN} = (x_N - x_M;\\ y_N - y_M)$ và $MN = \\sqrt{(x_N-x_M)^2+(y_N-y_M)^2}$",
+          B: "$\\vec{MN} = (x_M - x_N;\\ y_M - y_N)$ và $MN = \\sqrt{(x_N+x_M)^2+(y_N+y_M)^2}$",
+          C: "$\\vec{MN} = (x_N + x_M;\\ y_N + y_M)$ và $MN = (x_N-x_M)^2+(y_N-y_M)^2$",
+          D: "$\\vec{MN} = (x_N - x_M;\\ y_N - y_M)$ và $MN = |x_N-x_M| + |y_N-y_M|$"
+        }, answer: "A",
+        explanation: "Tọa độ vectơ lấy điểm cuối trừ điểm đầu; độ dài đoạn thẳng là căn bậc hai tổng bình phương hai hiệu tọa độ.",
+        tip: "Thần chú: \"Ngọn trừ Gốc\" (Điểm cuối $-$ Điểm đầu)."
+      },
+      { id: 27, ch: "CH4", lesson: "Bài 10", category: "Tọa độ vectơ", qType: "Trung điểm & Trọng tâm", level: "Nhận biết",
+        question: "Công thức tọa độ trung điểm $M$ của $AB$ và trọng tâm $G$ của $\\triangle ABC$ lần lượt là:",
+        options: {
+          A: "$M\\left(\\dfrac{x_A+x_B}{2};\\dfrac{y_A+y_B}{2}\\right)$ và $G\\left(\\dfrac{x_A+x_B+x_C}{3};\\dfrac{y_A+y_B+y_C}{3}\\right)$",
+          B: "$M\\left(\\dfrac{x_B-x_A}{2};\\dfrac{y_B-y_A}{2}\\right)$ và $G\\left(\\dfrac{x_A+x_B+x_C}{2};\\dfrac{y_A+y_B+y_C}{2}\\right)$",
+          C: "$M(x_A+x_B; y_A+y_B)$ và $G(x_A+x_B+x_C; y_A+y_B+y_C)$",
+          D: "$M\\left(\\dfrac{x_A+x_B}{3};\\dfrac{y_A+y_B}{3}\\right)$ và $G\\left(\\dfrac{x_A+x_B+x_C}{3};\\dfrac{y_A+y_B+y_C}{3}\\right)$"
+        }, answer: "A",
+        explanation: "Trung điểm: cộng 2 tọa độ rồi chia 2. Trọng tâm tam giác: cộng 3 tọa độ rồi chia 3.",
+        tip: "Nhớ: Vectơ thì TRỪ, còn Trung điểm / Trọng tâm thì CỘNG chia 2 / chia 3."
+      },
+      { id: 28, ch: "CH4", lesson: "Bài 11", category: "Tích vô hướng", qType: "Định nghĩa hình học", level: "Nhận biết",
+        question: "Tích vô hướng của hai vectơ $\\vec{u}$ và $\\vec{v}$ khác $\\vec{0}$ cho ra kết quả là gì và công thức đúng là:",
+        options: {
+          A: "Một SỐ thực: $\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\cos(\\vec{u}, \\vec{v})$",
+          B: "Một VECTƠ: $\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\cos(\\vec{u}, \\vec{v})$",
+          C: "Một SỐ thực: $\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\sin(\\vec{u}, \\vec{v})$",
+          D: "Một GÓC: $\\vec{u}\\cdot\\vec{v} = (\\vec{u}, \\vec{v})$"
+        }, answer: "A",
+        explanation: "Tích vô hướng là một SỐ thực (vô hướng), nhân với $\\cos$ của góc giữa hai vectơ (với $0^\\circ \\le (\\vec{u}, \\vec{v}) \\le 180^\\circ$).",
+        tip: "Hệ quả: $\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$ và bình phương vô hướng $\\vec{u}^2 = |\\vec{u}|^2$."
+      },
+      { id: 29, ch: "CH4", lesson: "Bài 11", category: "Tích vô hướng", qType: "Biểu thức tọa độ", level: "Nhận biết",
+        question: "Với $\\vec{u}=(x;y)$ và $\\vec{v}=(x';y')$, biểu thức tọa độ của tích vô hướng và điều kiện vuông góc $\\vec{u} \\perp \\vec{v}$ là:",
+        options: {
+          A: "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$ và $\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 0$",
+          B: "$\\vec{u}\\cdot\\vec{v} = xy' - x'y$ và $\\vec{u} \\perp \\vec{v} \\iff xy' - x'y = 0$",
+          C: "$\\vec{u}\\cdot\\vec{v} = xx' - yy'$ và $\\vec{u} \\perp \\vec{v} \\iff xx' = yy'$",
+          D: "$\\vec{u}\\cdot\\vec{v} = (xx'; yy')$ và $\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 1$"
+        }, answer: "A",
+        explanation: "Tích vô hướng theo tọa độ là $xx' + yy'$. Hai vectơ vuông góc khi tích vô hướng bằng $0$.",
+        tip: "Thần chú: \"Hoành nhân Hoành + Tung nhân Tung\"! (Còn $xy'=x'y$ là điều kiện CÙNG PHƯƠNG)."
+      },
+      { id: 30, ch: "CH4", lesson: "Bài 11", category: "Tích vô hướng", qType: "Ứng dụng Vật lí", level: "Thông hiểu",
+        question: "Công $A$ của một lực $\\vec{F}$ không đổi làm vật dịch chuyển theo vectơ $\\vec{MN}$ được tính theo công thức nào?",
+        options: {
+          A: "$A = \\vec{F}\\cdot\\vec{MN} = |\\vec{F}|\\cdot|\\vec{MN}|\\cdot\\cos(\\vec{F}, \\vec{MN})$",
+          B: "$A = |\\vec{F}|\\cdot|\\vec{MN}|\\cdot\\sin(\\vec{F}, \\vec{MN})$",
+          C: "$A = |\\vec{F} + \\vec{MN}|$",
+          D: "$A = \\dfrac{|\\vec{F}|}{|\\vec{MN}|}\\cos(\\vec{F}, \\vec{MN})$"
+        }, answer: "A",
+        explanation: "Công cơ học là một đại lượng vô hướng được tính trực tiếp bằng tích vô hướng của vectơ lực và vectơ độ dời.",
+        tip: "Nhớ: Khi lực vuông góc độ dời thì $\\cos 90^\\circ = 0 \\implies$ công bằng $0$!"
+      },
+
+      // === CHỦ ĐỀ 5: SỐ GẦN ĐÚNG & THỐNG KÊ (Bài 12–14) ===
+      { id: 31, ch: "CH5", lesson: "Bài 12", category: "Số gần đúng & Sai số", qType: "Phân biệt công thức", level: "Nhận biết",
+        question: "Để **so sánh chất lượng (độ chính xác)** giữa hai phép đo có đơn vị hoặc độ lớn khác nhau, ta phải dùng công thức nào?",
+        options: {
+          A: "Sai số tương đối: $\\delta_a = \\dfrac{\\Delta_a}{|a|} \\le \\dfrac{d}{|a|}$",
+          B: "Sai số tuyệt đối: $\\Delta_a = |a - \\overline{a}|$",
+          C: "Chỉ nhìn vào độ chính xác $d$",
+          D: "Khoảng biến thiên $R = x_{\\max} - x_{\\min}$"
+        }, answer: "A",
+        explanation: "Sai số tuyệt đối $\\Delta_a$ chỉ đo độ lệch thực tế, còn sai số tương đối $\\delta_a$ (tỉ lệ phần trăm) mới dùng để đánh giá phép đo nào chính xác hơn.",
+        tip: "$\\delta_a$ càng nhỏ → phép đo càng chính xác!"
+      },
+      { id: 32, ch: "CH5", lesson: "Bài 12", category: "Số gần đúng & Sai số", qType: "Quy tắc quy tròn", level: "Thông hiểu",
+        question: "Khi viết số gần đúng $\\overline{a} = a \\pm d$, ta quy tròn $a$ đến hàng nào?",
+        options: {
+          A: "Hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó",
+          B: "Cùng hàng với chữ số khác $0$ đầu tiên của $d$",
+          C: "Hàng cao hơn $d$ đúng $2$ bậc",
+          D: "Luôn làm tròn đến hàng phần trăm ($0,01$)"
+        }, answer: "A",
+        explanation: "Quy tắc chuẩn: Tìm hàng thấp nhất mà $d$ nhỏ hơn $1$ đơn vị của hàng đó (tức cao hơn chữ số khác $0$ đầu tiên của $d$ một hàng).",
+        tip: "VD: $d=200$ (hàng trăm) → làm tròn $a$ đến HÀNG NGHÌN; $d=0,03$ (phần trăm) → làm tròn đến PHẦN CHỤC."
+      },
+      { id: 33, ch: "CH5", lesson: "Bài 13", category: "Xu thế trung tâm", qType: "Ý nghĩa thống kê", level: "Nhận biết",
+        question: "Số đặc trưng đo xu thế trung tâm nào **KHÔNG bị ảnh hưởng** bởi giá trị bất thường (quá lớn hoặc quá bé)?",
+        options: {
+          A: "Trung vị ($M_e$ hay $Q_2$)",
+          B: "Số trung bình ($\\overline{x}$)",
+          C: "Tổng các giá trị trong mẫu",
+          D: "Cả $\\overline{x}$ và $M_e$ đều bị lệch mạnh"
+        }, answer: "A",
+        explanation: "Số trung bình bị kéo lệch mạnh khi có số ngoại lai đột biến, còn trung vị chỉ phụ thuộc vị trí chính giữa nên rất ổn định.",
+        tip: "Nhớ bước bắt buộc: Luôn SẮP XẾP mẫu tăng dần trước khi tìm $M_e, Q_1, Q_3$!"
+      },
+      { id: 34, ch: "CH5", lesson: "Bài 13", category: "Xu thế trung tâm", qType: "Định nghĩa Tứ phân vị & Mốt", level: "Nhận biết",
+        question: "Ý nghĩa chính xác của tứ phân vị $Q_1, Q_2, Q_3$ và mốt $M_0$ là gì?",
+        options: {
+          A: "$Q_1, Q_2, Q_3$ chia mẫu đã sắp xếp thành 4 phần (mỗi phần $25\\%$); $M_0$ là giá trị có tần số lớn nhất",
+          B: "$Q_1, Q_2, Q_3$ luôn cách đều nhau; mỗi mẫu luôn chỉ có duy nhất 1 mốt",
+          C: "$Q_2$ là số trung bình; $M_0$ là giá trị lớn nhất trong mẫu",
+          D: "$Q_1$ là giá trị nhỏ nhất; $Q_3$ là giá trị lớn nhất"
+        }, answer: "A",
+        explanation: "$Q_1 \\le Q_2 \\le Q_3$ chia mẫu thành 4 khúc $25\\%$. Mốt $M_0$ có thể duy nhất, nhiều mốt hoặc không có mốt.",
+        tip: "$Q_1$ là trung vị nửa trái; $Q_3$ là trung vị nửa phải của $Q_2$."
+      },
+      { id: 35, ch: "CH5", lesson: "Bài 14", category: "Độ phân tán", qType: "Công thức cơ bản", level: "Nhận biết",
+        question: "Công thức của Khoảng biến thiên ($R$) và Khoảng tứ phân vị ($\\Delta_Q$) lần lượt là:",
+        options: {
+          A: "$R = x_{\\max} - x_{\\min}$ và $\\Delta_Q = Q_3 - Q_1$",
+          B: "$R = x_{\\max} + x_{\\min}$ và $\\Delta_Q = Q_3 - Q_2$",
+          C: "$R = Q_3 - Q_1$ và $\\Delta_Q = x_{\\max} - x_{\\min}$",
+          D: "$R = \\dfrac{x_{\\max}-x_{\\min}}{2}$ và $\\Delta_Q = \\dfrac{Q_3+Q_1}{2}$"
+        }, answer: "A",
+        explanation: "$R$ đo toàn bộ bề rộng mẫu nên nhạy cảm với nhiễu; $\\Delta_Q = Q_3 - Q_1$ chỉ đo $50\\%$ dữ liệu giữa nên loại trừ được nhiễu hai đầu.",
+        tip: "Gặp bài toán \"mức độ phân tán của 50% dữ liệu giữa\" → nghĩ ngay đến $\\Delta_Q = Q_3 - Q_1$!"
+      },
+      { id: 36, ch: "CH5", lesson: "Bài 14", category: "Độ phân tán", qType: "Phương sai & Độ lệch chuẩn", level: "Nhận biết",
+        question: "Công thức tính phương sai ($s^2$), độ lệch chuẩn ($s$) và ý nghĩa của chúng là:",
+        options: {
+          A: "$s^2 = \\dfrac{1}{n}\\sum(x_i - \\overline{x})^2$, $s = \\sqrt{s^2}$; $s$ càng NHỎ thì số liệu càng ĐỒNG ĐỀU",
+          B: "$s^2 = \\dfrac{1}{n}\\sum|x_i - \\overline{x}|$, $s = (s^2)^2$; $s$ càng LỚN càng ổn định",
+          C: "$s^2 = \\dfrac{1}{n}\\sum(x_i + \\overline{x})^2$, $s = \\sqrt{s^2}$; $s$ càng NHỎ càng rải rác",
+          D: "$s^2 = \\sum(x_i - \\overline{x})^2$, không cần chia cho $n$"
+        }, answer: "A",
+        explanation: "Phương sai là trung bình cộng bình phương độ lệch so với $\\overline{x}$. Độ lệch chuẩn $s = \\sqrt{s^2}$ có cùng đơn vị với dữ liệu gốc.",
+        tip: "So sánh 2 nhóm: Ai có $s$ (hoặc $s^2$) NHỎ HƠN → nhóm đó học/sản xuất ĐỀU, ỔN ĐỊNH HƠN!"
+      },
+      { id: 37, ch: "CH5", lesson: "Bài 14", category: "Độ phân tán", qType: "Phát hiện Outlier", level: "Thông hiểu", svgType: "box_plot",
+        question: "Theo quy tắc Biểu đồ hộp (Box Plot), ranh giới dưới và ranh giới trên để phát hiện **giá trị bất thường** là:",
+        options: {
+          A: "Dưới: $Q_1 - 1,5\\Delta_Q$ và Trên: $Q_3 + 1,5\\Delta_Q$",
+          B: "Dưới: $Q_1 - \\Delta_Q$ và Trên: $Q_3 + \\Delta_Q$",
+          C: "Dưới: $Q_2 - 1,5\\Delta_Q$ và Trên: $Q_2 + 1,5\\Delta_Q$",
+          D: "Dưới: $x_{\\min} - 1,5R$ và Trên: $x_{\\max} + 1,5R$"
+        }, answer: "A",
+        explanation: "Bất kì giá trị nào nhỏ hơn $Q_1 - 1,5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1,5\\Delta_Q$ đều bị coi là giá trị bất thường (outlier).",
+        tip: "Chìa khóa con số thần kỳ: $1,5 \\times \\Delta_Q$ tính từ hai mép hộp $Q_1$ và $Q_3$!"
+      },
+
+      // === CHỦ ĐỀ 6: HÀM SỐ, BẬC HAI & PT QUY VỀ BẬC HAI (Bài 15–18) ===
+      { id: 38, ch: "CH6", lesson: "Bài 15", category: "Hàm số", qType: "Điều kiện xác định", level: "Nhận biết",
+        question: "Để tìm tập xác định của hàm số $y = \\dfrac{\\sqrt{A(x)}}{B(x)}$ (căn bậc hai trên mẫu), ta đặt điều kiện gì?",
+        options: {
+          A: "$A(x) \\ge 0$ và $B(x) \\ne 0$",
+          B: "$A(x) > 0$ và $B(x) > 0$",
+          C: "$A(x) \\ne 0$ và $B(x) \\ge 0$",
+          D: "Chỉ cần $B(x) \\ne 0$, không cần điều kiện của $A(x)$"
+        }, answer: "A",
+        explanation: "Biểu thức dưới căn bậc chẵn (ở tử) phải $\\ge 0$, còn mẫu số phải $\\ne 0$. (Chú ý: Nếu căn nằm dưới mẫu $\\frac{1}{\\sqrt{B(x)}}$ thì $B(x) > 0$).",
+        tip: "Lưu ý từ Infographic: Căn bậc LẺ ($\\sqrt[3]{...}$) thì KHÔNG cần điều kiện!"
+      },
+      { id: 39, ch: "CH6", lesson: "Bài 15", category: "Hàm số", qType: "Sự biến thiên", level: "Nhận biết",
+        question: "Hàm số $y = f(x)$ được gọi là **nghịch biến** trên khoảng $K$ nếu với mọi $x_1, x_2 \\in K$:",
+        options: {
+          A: "$x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị đi xuống từ trái sang phải)",
+          B: "$x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị đi lên từ trái sang phải)",
+          C: "$x_1 < x_2 \\Rightarrow f(x_1) = f(x_2)$ (đồ thị nằm ngang)",
+          D: "$x_1 > x_2 \\Rightarrow f(x_1) > f(x_2)$"
+        }, answer: "A",
+        explanation: "Nghịch biến nghĩa là ngược chiều: $x$ tăng thì $y$ giảm, đồ thị có xu hướng đi XUỐNG từ trái sang phải.",
+        tip: "Đồng biến = cùng chiều ($x \\uparrow \\Rightarrow y \\uparrow$); Nghịch biến = ngược chiều ($x \\uparrow \\Rightarrow y \\downarrow$)."
+      },
+      { id: 40, ch: "CH6", lesson: "Bài 16", category: "Hàm số bậc hai", qType: "Đỉnh & Trục đối xứng", level: "Nhận biết", svgType: "parabola_vertex",
+        question: "Parabol $(P): y = ax^2 + bx + c\\ (a \\ne 0)$ có tọa độ đỉnh $I$ và phương trình trục đối xứng là:",
+        options: {
+          A: "$I\\left(-\\dfrac{b}{2a};\\ -\\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = -\\dfrac{b}{2a}$",
+          B: "$I\\left(\\dfrac{b}{2a};\\ -\\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = \\dfrac{b}{2a}$",
+          C: "$I\\left(-\\dfrac{b}{a};\\ -\\dfrac{\\Delta}{2a}\\right)$ và trục đối xứng $y = -\\dfrac{b}{2a}$",
+          D: "$I\\left(-\\dfrac{b}{2a};\\ \\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = -\\dfrac{b}{2a}$"
+        }, answer: "A",
+        explanation: "Chìa khóa Parabol: hoành độ đỉnh $x_I = -\\frac{b}{2a}$, tung độ đỉnh $y_I = -\\frac{\\Delta}{4a}$ (với $\\Delta = b^2-4ac$), trục đối xứng thẳng đứng $x = -\\frac{b}{2a}$.",
+        tip: "Cẩn thận dấu TRỪ ở cả hai tọa độ và mẫu số $2a$ (cho $x$), $4a$ (cho $y$)."
+      },
+      { id: 41, ch: "CH6", lesson: "Bài 16", category: "Hàm số bậc hai", qType: "Cực trị & Bề lõm", level: "Thông hiểu",
+        question: "Với hàm số bậc hai $y = ax^2 + bx + c$ có **$a < 0$**, khẳng định nào sau đây **đúng**?",
+        options: {
+          A: "Bề lõm quay xuống dưới; hàm số có GTLN bằng $-\\dfrac{\\Delta}{4a}$ tại $x = -\\dfrac{b}{2a}$",
+          B: "Bề lõm quay lên trên; hàm số có GTNN bằng $-\\dfrac{\\Delta}{4a}$ tại $x = -\\dfrac{b}{2a}$",
+          C: "Hàm số nghịch biến trên $\\left(-\\infty; -\\dfrac{b}{2a}\\right)$ và đồng biến trên $\\left(-\\dfrac{b}{2a}; +\\infty\\right)$",
+          D: "Bề lõm quay xuống dưới và hàm số không có GTLN trên $\\mathbb{R}$"
+        }, answer: "A",
+        explanation: "Khi $a < 0$, Parabol úp xuống (như hình vòm/quả bóng ném lên): đi lên (đồng biến) rồi đi xuống (nghịch biến) nên có GTLN tại đỉnh.",
+        tip: "Nhớ: $a > 0$ cười lên (có GTNN) • $a < 0$ úp xuống (có GTLN)."
+      },
+      { id: 42, ch: "CH6", lesson: "Bài 17", category: "Tam thức bậc hai", qType: "Thần chú xét dấu", level: "Nhận biết", svgType: "sign_chart",
+        question: "Khi tam thức $f(x) = ax^2 + bx + c\\ (a \\ne 0)$ có **$\\Delta > 0$** (hai nghiệm phân biệt $x_1 < x_2$), dấu của $f(x)$ tuân theo quy tắc nào?",
+        options: {
+          A: "\"Trong trái, ngoài cùng\" — trong $(x_1; x_2)$ trái dấu $a$, ngoài $(x_1; x_2)$ cùng dấu $a$",
+          B: "\"Trong cùng, ngoài trái\" — trong $(x_1; x_2)$ cùng dấu $a$, ngoài trái dấu $a$",
+          C: "Luôn cùng dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$",
+          D: "Luôn trái dấu với hệ số $a$ với mọi $x \\in \\mathbb{R}$"
+        }, answer: "A",
+        explanation: "Theo định lí dấu tam thức bậc hai khi $\\Delta > 0$: khoảng giữa hai nghiệm TRÁI dấu $a$, hai khoảng ngoài CÙNG dấu $a$.",
+        tip: "Thần chú vàng: \"Trong TRÁI, ngoài CÙNG\"!"
+      },
+      { id: 43, ch: "CH6", lesson: "Bài 17", category: "Tam thức bậc hai", qType: "Điều kiện không đổi dấu", level: "Thông hiểu",
+        question: "Điều kiện để tam thức bậc hai $f(x) = ax^2 + bx + c\\ (a \\ne 0)$ **luôn dương với mọi $x \\in \\mathbb{R}$** ($f(x) > 0,\\ \\forall x$) là:",
+        options: {
+          A: "$a > 0$ và $\\Delta < 0$",
+          B: "$a > 0$ và $\\Delta \\le 0$",
+          C: "$a > 0$ và $\\Delta > 0$",
+          D: "$a < 0$ và $\\Delta < 0$"
+        }, answer: "A",
+        explanation: "Để $f(x) > 0$ nghiêm ngặt với mọi $x$, đồ thị Parabol phải quay lên ($a > 0$) và nằm hoàn toàn phía trên $Ox$, không chạm $Ox$ ($\\Delta < 0$).",
+        tip: "Nếu có dấu bằng ($f(x) \\ge 0,\\ \\forall x$) thì mới thêm dấu bằng vào delta ($\\Delta \\le 0$)."
+      },
+      { id: 44, ch: "CH6", lesson: "Bài 18", category: "PT quy về bậc hai", qType: "Quy trình sống còn", level: "Nhận biết",
+        question: "Vì sao khi giải $\\sqrt{A} = \\sqrt{B}$ hoặc $\\sqrt{A} = B$ bằng cách bình phương hai vế, ta **BẮT BUỘC** phải có Bước 3: Thử lại nghiệm?",
+        options: {
+          A: "Vì bình phương hai vế là phép biến đổi KHÔNG tương đương, dễ sinh ra nghiệm ngoại lai",
+          B: "Vì bình phương hai vế làm mất đi nghiệm đúng của phương trình gốc",
+          C: "Vì chỉ để kiểm tra xem mình cộng trừ số có bị nhầm không",
+          D: "Chỉ cần thử lại cho dạng $\\sqrt{A}=B$, không cần thử lại cho dạng $\\sqrt{A}=\\sqrt{B}$"
+        }, answer: "A",
+        explanation: "Cả hai dạng khi bình phương đều có thể sinh nghiệm ngoại lai (làm biểu thức trong căn âm hoặc làm vế phải $B$ âm).",
+        tip: "Quy trình sống còn: Bình phương → Giải PT bậc hai → THỬ LẠI vào PT gốc!"
+      },
+
+      // === CHỦ ĐỀ 7: PHƯƠNG PHÁP TỌA ĐỘ TRONG MẶT PHẲNG (Bài 19–22) ===
+      { id: 45, ch: "CH7", lesson: "Bài 19", category: "PT đường thẳng", qType: "Chuyển đổi VTPT ↔ VTCP", level: "Nhận biết", svgType: "line_vectors",
+        question: "Nếu đường thẳng $\\Delta$ có vectơ pháp tuyến $\\vec{n} = (a; b)$, thì một vectơ chỉ phương $\\vec{u}$ của $\\Delta$ là:",
+        options: {
+          A: "$\\vec{u} = (-b; a)$ hoặc $\\vec{u} = (b; -a)$",
+          B: "$\\vec{u} = (b; a)$ hoặc $\\vec{u} = (-a; -b)$",
+          C: "$\\vec{u} = (-a; b)$",
+          D: "$\\vec{u} = (a; b)$"
+        }, answer: "A",
+        explanation: "Vì $\\vec{n} \\perp \\vec{u}$ nên tích vô hướng phải bằng $0$: $a(-b) + b(a) = 0$.",
+        tip: "Mẹo từ Infographic: \"Đổi chỗ hoành cho tung, rồi thêm 1 dấu trừ\"!"
+      },
+      { id: 46, ch: "CH7", lesson: "Bài 19", category: "PT đường thẳng", qType: "Hai dạng phương trình", level: "Nhận biết",
+        question: "Đi qua $M(x_0; y_0)$, phương trình **tổng quát** (với VTPT $\\vec{n}(a;b)$) và phương trình **tham số** (với VTCP $\\vec{u}(a;b)$) lần lượt là:",
+        options: {
+          A: "$a(x-x_0)+b(y-y_0)=0$ và $\\begin{cases} x = x_0 + at \\\\ y = y_0 + bt \\end{cases}$",
+          B: "$a(x+x_0)+b(y+y_0)=0$ và $\\begin{cases} x = a + x_0t \\\\ y = b + y_0t \\end{cases}$",
+          C: "$b(x-x_0)+a(y-y_0)=0$ và $\\begin{cases} x = x_0 + bt \\\\ y = y_0 + at \\end{cases}$",
+          D: "$a(x-x_0)-b(y-y_0)=0$ và $\\begin{cases} x = x_0 + at \\\\ y = y_0 - bt \\end{cases}$"
+        }, answer: "A",
+        explanation: "VTPT đi với PT tổng quát $a(x-x_0)+b(y-y_0)=0$; VTCP đi với PT tham số (nhân với tham số $t$).",
+        tip: "Nhớ: Tổng quát dùng Pháp ($\\vec{n}$) • Tham số dùng Chỉ ($\\vec{u}$)."
+      },
+      { id: 47, ch: "CH7", lesson: "Bài 20", category: "Vị trí tương đối", qType: "Điều kiện hệ số", level: "Nhận biết",
+        question: "Cho $\\Delta_1: a_1x+b_1y+c_1=0$ và $\\Delta_2: a_2x+b_2y+c_2=0$ (giả sử các mẫu khác $0$). Điều kiện để $\\Delta_1$ **SONG SONG** $\\Delta_2$ là:",
+        options: {
+          A: "$\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}$",
+          B: "$\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} = \\dfrac{c_1}{c_2}$",
+          C: "$\\dfrac{a_1}{a_2} \\ne \\dfrac{b_1}{b_2}$",
+          D: "$a_1a_2 + b_1b_2 = 0$"
+        }, answer: "A",
+        explanation: "Song song khi hai VTPT cùng phương ($a_1/a_2 = b_1/b_2$) nhưng hệ số tự do không cùng tỉ lệ ($\\ne c_1/c_2$).",
+        tip: "Nhớ: Cắt nhau ($\\ne$), Song song ($= \\ne$), Trùng nhau ($= =$)."
+      },
+      { id: 48, ch: "CH7", lesson: "Bài 20", category: "Góc & Khoảng cách", qType: "Bẫy thường gặp", level: "Thông hiểu",
+        question: "Công thức tính côsin **góc $\\varphi$ giữa hai đường thẳng** $\\Delta_1, \\Delta_2$ (khác với góc giữa 2 vectơ ở điểm nào)?",
+        options: {
+          A: "$\\cos\\varphi = \\dfrac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$ (BẮT BUỘC có dấu trị tuyệt đối)",
+          B: "$\\cos\\varphi = \\dfrac{a_1a_2 + b_1b_2}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$ (có thể mang dấu âm)",
+          C: "$\\cos\\varphi = \\dfrac{|a_1b_2 - a_2b_1|}{\\sqrt{a_1^2+b_1^2}\\cdot\\sqrt{a_2^2+b_2^2}}$",
+          D: "$\\cos\\varphi = \\dfrac{|a_1a_2 + b_1b_2|}{a_1^2 + b_1^2 + a_2^2 + b_2^2}$"
+        }, answer: "A",
+        explanation: "Góc giữa hai đường thẳng luôn không tù ($0^\\circ \\le \\varphi \\le 90^\\circ$) nên $\\cos\\varphi \\ge 0$, bắt buộc có dấu giá trị tuyệt đối $|\\vec{n}_1\\cdot\\vec{n}_2|$ ở tử số!",
+        tip: "Hai vectơ: $0^\\circ \\to 180^\\circ$ (không trị tuyệt đối) • Hai đường thẳng: $0^\\circ \\to 90^\\circ$ (CÓ trị tuyệt đối)."
+      },
+      { id: 49, ch: "CH7", lesson: "Bài 20", category: "Góc & Khoảng cách", qType: "Nhận diện công thức", level: "Nhận biết", svgType: "dist_point_line",
+        question: "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: ax + by + c = 0$ được tính bằng công thức nào?",
+        options: {
+          A: "$d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$",
+          B: "$d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{a^2 + b^2}$",
+          C: "$d(M, \\Delta) = \\dfrac{ax_0 + by_0 + c}{\\sqrt{x_0^2 + y_0^2}}$",
+          D: "$d(M, \\Delta) = \\dfrac{|ax_0 + by_0|}{\\sqrt{a^2 + b^2}}$"
+        }, answer: "A",
+        explanation: "Thay tọa độ $M$ vào vế trái PT đường thẳng, lấy trị tuyệt đối, rồi chia cho độ dài VTPT $\\sqrt{a^2 + b^2}$.",
+        tip: "Mẹo chống sai: Dưới mẫu luôn là $a^2 + b^2$ (hệ số của $x, y$), KHÔNG phải $x_0^2 + y_0^2$!"
+      },
+      { id: 50, ch: "CH7", lesson: "Bài 21", category: "Đường tròn", qType: "Điều kiện nhận diện", level: "Nhận biết",
+        question: "Phương trình $x^2 + y^2 - 2ax - 2by + c = 0$ là phương trình đường tròn khi và chỉ khi:",
+        options: {
+          A: "$a^2 + b^2 - c > 0$, khi đó tâm $I(a; b)$ và bán kính $R = \\sqrt{a^2 + b^2 - c}$",
+          B: "$a^2 + b^2 + c > 0$, khi đó tâm $I(-a; -b)$ và $R = \\sqrt{a^2 + b^2 + c}$",
+          C: "$a^2 + b^2 - c \\ge 0$, khi đó $R = a^2 + b^2 - c$",
+          D: "$a^2 + b^2 - 4c > 0$, khi đó tâm $I(a; b)$"
+        }, answer: "A",
+        explanation: "Tâm $I(a; b)$ lấy bằng cách chia hệ số $x, y$ cho $-2$. Điều kiện tồn tại bán kính dương là $a^2 + b^2 - c > 0$.",
+        tip: "Dạng chuẩn: $(x-a)^2+(y-b)^2=R^2$. Dạng khai triển phải có hệ số $x^2$ bằng hệ số $y^2$ và không chứa $xy$!"
+      },
+      { id: 51, ch: "CH7", lesson: "Bài 21", category: "Đường tròn", qType: "PT Tiếp tuyến", level: "Thông hiểu",
+        question: "Cho đường tròn $(C)$ tâm $I(a; b)$ và điểm $M(x_0; y_0)$ **thuộc $(C)$**. Phương trình tiếp tuyến của $(C)$ tại $M$ là:",
+        options: {
+          A: "$(x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0$",
+          B: "$(x_0 + a)(x - x_0) + (y_0 + b)(y - y_0) = 0$",
+          C: "$(x_0 - a)(x - a) + (y_0 - b)(y - b) = 0$",
+          D: "$(x_0 - a)(y - y_0) - (y_0 - b)(x - x_0) = 0$"
+        }, answer: "A",
+        explanation: "Tiếp tuyến đi qua $M(x_0; y_0)$ và nhận vectơ bán kính $\\vec{IM} = (x_0-a; y_0-b)$ làm vectơ pháp tuyến.",
+        tip: "Lắp thẳng công thức PT tổng quát với điểm $M$ và VTPT $\\vec{IM}$!"
+      },
+      { id: 52, ch: "CH7", lesson: "Bài 22", category: "Ba đường Conic", qType: "Phân biệt Elip & Hypebol", level: "Nhận biết", svgType: "conic_elip",
+        question: "Công thức chính tắc và mối liên hệ giữa $a, b, c$ của **ELIP** và **HYPEBOL** khác nhau như thế nào?",
+        options: {
+          A: "Elip: $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ($a^2=b^2+c^2$); Hypebol: $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$ ($c^2=a^2+b^2$)",
+          B: "Elip: $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ($c^2=a^2+b^2$); Hypebol: $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$ ($a^2=b^2+c^2$)",
+          C: "Cả hai đều có chung hệ thức $a^2 = b^2 + c^2$",
+          D: "Elip có hiệu $|MF_1-MF_2|=2a$; Hypebol có tổng $MF_1+MF_2=2a$"
+        }, answer: "A",
+        explanation: "Elip là TỔNG không đổi ($a$ lớn nhất: $a^2 = b^2 + c^2$, $a>c>0$). Hypebol là HIỆU không đổi ($c$ lớn nhất: $c^2 = a^2 + b^2$, $c>a>0$).",
+        tip: "Mẹo chống nhầm: Trong Elip, $a$ làm \"anh cả\"; trong Hypebol, $c$ làm \"anh cả\"!"
+      },
+      { id: 53, ch: "CH7", lesson: "Bài 22", category: "Ba đường Conic", qType: "Nhận diện Parabol", level: "Nhận biết", svgType: "conic_parabol",
+        question: "Parabol chính tắc $y^2 = 2px\\ (p > 0)$ có tọa độ **tiêu điểm $F$** và phương trình **đường chuẩn $\\Delta$** là:",
+        options: {
+          A: "$F\\left(\\dfrac{p}{2};\\ 0\\right)$ và $\\Delta: x = -\\dfrac{p}{2}$",
+          B: "$F(p;\\ 0)$ và $\\Delta: x = -p$",
+          C: "$F\\left(0;\\ \\dfrac{p}{2}\\right)$ và $\\Delta: y = -\\dfrac{p}{2}$",
+          D: "$F\\left(-\\dfrac{p}{2};\\ 0\\right)$ và $\\Delta: x = \\dfrac{p}{2}$"
+        }, answer: "A",
+        explanation: "Parabol là tập hợp điểm $M$ cách đều tiêu điểm $F\\left(\\frac{p}{2};0\\right)$ và đường chuẩn $\\Delta: x = -\\frac{p}{2}$.",
+        tip: "Bẫy hay gặp: Nhớ chia đôi tham số tiêu $p$ thành $\\dfrac{p}{2}$ (lấy hệ số của $x$ chia $4$!)."
+      },
+
+      // === CHỦ ĐỀ 8: ĐẠI SỐ TỔ HỢP & XÁC SUẤT (Bài 23–27) ===
+      { id: 54, ch: "CH8", lesson: "Bài 23", category: "Quy tắc đếm", qType: "Phân biệt từ khóa", level: "Nhận biết",
+        question: "Cách phân biệt nhanh nhất giữa **Quy tắc cộng** ($n_1 + n_2$) và **Quy tắc nhân** ($m_1 \\cdot m_2$) là dựa vào cặp từ khóa nào?",
+        options: {
+          A: "HOẶC / các phương án độc lập $\\rightarrow$ CỘNG; VÀ / các công đoạn liên tiếp $\\rightarrow$ NHÂN",
+          B: "VÀ $\\rightarrow$ CỘNG; HOẶC $\\rightarrow$ NHÂN",
+          C: "Cứ hai tập hợp bất kì (dù có phần chung) đều áp dụng $n_1 + n_2$",
+          D: "Chia trường hợp thì NHÂN; làm liên tiếp các bước thì CỘNG"
+        }, answer: "A",
+        explanation: "Chia thành nhiều phương án rời nhau hoàn chỉnh (\"HOẶC\") thì CỘNG; thực hiện nối tiếp nhau qua nhiều công đoạn (\"VÀ\") thì NHÂN.",
+        tip: "Sơ đồ hình cây giúp đếm đủ số ngọn cây, tránh đếm trùng hoặc bỏ sót!"
+      },
+      { id: 55, ch: "CH8", lesson: "Bài 24", category: "Hoán vị - Chỉnh hợp - Tổ hợp", qType: "Nhận diện công thức", level: "Nhận biết",
+        question: "Bộ 3 công thức tính **Hoán vị ($P_n$)**, **Chỉnh hợp ($A_n^k$)** và **Tổ hợp ($C_n^k$)** (với $0 \\le k \\le n$) là:",
+        options: {
+          A: "$P_n = n!$,\\quad $A_n^k = \\dfrac{n!}{(n-k)!}$,\\quad $C_n^k = \\dfrac{n!}{k!(n-k)!}$",
+          B: "$P_n = n!$,\\quad $A_n^k = \\dfrac{n!}{k!(n-k)!}$,\\quad $C_n^k = \\dfrac{n!}{(n-k)!}$",
+          C: "$P_n = (n-1)!$,\\quad $A_n^k = \\dfrac{n!}{k!}$,\\quad $C_n^k = \\dfrac{n!}{(n-k)!}$",
+          D: "$P_n = n!$,\\quad $A_n^k = k!\\cdot n!$,\\quad $C_n^k = \\dfrac{A_n^k}{n!}$"
+        }, answer: "A",
+        explanation: "Hoán vị xếp hết $n$ phần tử ($n!$, quy ước $0!=1$). Chỉnh hợp $A_n^k$ CÓ xếp thứ tự. Tổ hợp $C_n^k$ KHÔNG xếp thứ tự nên phải chia thêm cho $k!$.",
+        tip: "Mối liên hệ ruột thịt: $P_n = A_n^n$ và $C_n^k = \\dfrac{A_n^k}{k!}$."
+      },
+      { id: 56, ch: "CH8", lesson: "Bài 24", category: "Hoán vị - Chỉnh hợp - Tổ hợp", qType: "Phân biệt bản chất", level: "Nhận biết",
+        question: "Sự khác biệt **duy nhất** giữa Chỉnh hợp $A_n^k$ và Tổ hợp $C_n^k$ khi chọn $k$ phần tử từ $n$ phần tử là gì?",
+        options: {
+          A: "Chỉnh hợp CÓ sắp xếp thứ tự; Tổ hợp KHÔNG sắp xếp thứ tự",
+          B: "Chỉnh hợp dùng hết cả $n$ phần tử; Tổ hợp chỉ chọn $k$ phần tử",
+          C: "Chỉnh hợp cho phép chọn lặp; Tổ hợp không lặp",
+          D: "Luôn có $C_n^k \\ge A_n^k$"
+        }, answer: "A",
+        explanation: "Đổi vị trí 2 phần tử đã chọn: nếu tạo ra cách mới (phân công chức vụ, lập số) → Chỉnh hợp ($A$); nếu vẫn là cùng 1 nhóm → Tổ hợp ($C$).",
+        tip: "Mẹo nhớ phím Casio: $nPr \\rightarrow A_n^k$, $nCr \\rightarrow C_n^k$."
+      },
+      { id: 57, ch: "CH8", lesson: "Bài 25", category: "Nhị thức Newton", qType: "Quy luật khai triển", level: "Nhận biết",
+        question: "Trong khai triển nhị thức Newton $(a + b)^n$, quy luật nào sau đây luôn **đúng**?",
+        options: {
+          A: "Có $n+1$ số hạng; số hạng tổng quát $C_n^k a^{n-k}b^k$; tổng hai số mũ luôn bằng $n$",
+          B: "Có $n$ số hạng; số mũ của $a$ và $b$ đều tăng dần từ $0$ đến $n$",
+          C: "Số hạng tổng quát là $A_n^k a^{n-k}b^k$ với $0 \\le k \\le n$",
+          D: "Với $(a - b)^n$, tất cả các dấu đều là dấu cộng ($+$)"
+        }, answer: "A",
+        explanation: "Hệ số lấy từ tổ hợp $C_n^k$; mũ của $a$ giảm từ $n \\to 0$, mũ của $b$ tăng từ $0 \\to n$; tổng hai mũ luôn bằng $n$. Với $(a-b)^n$, coi là $(a+(-b))^n$ nên dấu đan xen $+,-,+,-$.",
+        tip: "Bậc 4: hệ số $1-4-6-4-1$ • Bậc 5: hệ số $1-5-10-10-5-1$."
+      },
+      { id: 58, ch: "CH8", lesson: "Bài 25", category: "Nhị thức Newton", qType: "Bộ hệ số chuẩn", level: "Thông hiểu",
+        question: "Dãy hệ số chuẩn của khai triển $(a + b)^4$ và $(a + b)^5$ (theo tam giác Pascal) lần lượt là:",
+        options: {
+          A: "Bậc 4: $1, 4, 6, 4, 1$  •  Bậc 5: $1, 5, 10, 10, 5, 1$",
+          B: "Bậc 4: $1, 4, 4, 1$  •  Bậc 5: $1, 5, 10, 5, 1$",
+          C: "Bậc 4: $1, 4, 8, 4, 1$  •  Bậc 5: $1, 5, 12, 12, 5, 1$",
+          D: "Bậc 4: $1, 3, 6, 3, 1$  •  Bậc 5: $1, 4, 10, 10, 4, 1$"
+        }, answer: "A",
+        explanation: "Các hệ số sinh ra từ $C_4^0..C_4^4 = 1,4,6,4,1$ và $C_5^0..C_5^5 = 1,5,10,10,5,1$.",
+        tip: "Tính đối xứng: Hai đầu luôn là $1$ và đọc xuôi ngược giống hệt nhau!"
+      },
+      { id: 59, ch: "CH8", lesson: "Bài 26", category: "Xác suất cổ điển", qType: "Định nghĩa & Tính chất", level: "Nhận biết",
+        question: "Khi các kết quả của phép thử **đồng khả năng**, công thức xác suất cổ điển và miền giá trị của $P(E)$ là:",
+        options: {
+          A: "$P(E) = \\dfrac{n(E)}{n(\\Omega)}$ và $0 \\le P(E) \\le 1$ (với $P(\\Omega)=1,\\ P(\\emptyset)=0$)",
+          B: "$P(E) = \\dfrac{n(\\Omega)}{n(E)}$ và $P(E) \\ge 1$",
+          C: "$P(E) = n(E) \\cdot n(\\Omega)$ và $-1 \\le P(E) \\le 1$",
+          D: "$P(E) = \\dfrac{n(E)}{n(\\Omega)}$ và $P(E)$ luôn nhỏ hơn $1$"
+        }, answer: "A",
+        explanation: "Xác suất là tỉ số giữa số kết quả thuận lợi $n(E)$ và tổng số kết quả có thể $n(\\Omega)$. Luôn nằm trong đoạn $[0; 1]$.",
+        tip: "Nguyên lí xác suất bé: Nếu $P(E)$ rất bé thì thực tế coi như biến cố đó không xảy ra trong 1 phép thử."
+      },
+      { id: 60, ch: "CH8", lesson: "Bài 27", category: "Biến cố đối", qType: "Dấu hiệu vàng", level: "Nhận biết",
+        question: "Công thức **biến cố đối** và cụm từ \"dấu hiệu vàng\" để nghĩ ngay đến việc dùng biến cố đối là:",
+        options: {
+          A: "$P(\\overline{E}) = 1 - P(E)$, dấu hiệu: gặp cụm từ \"CÓ ÍT NHẤT\"",
+          B: "$P(\\overline{E}) = P(E) - 1$, dấu hiệu: gặp cụm từ \"ĐÚNG BẰNG\"",
+          C: "$P(\\overline{E}) = \\dfrac{1}{P(E)}$, dấu hiệu: gặp cụm từ \"KHÔNG CÓ\"",
+          D: "$P(\\overline{E}) = 1 + P(E)$, dấu hiệu: bài toán tung 1 đồng xu"
+        }, answer: "A",
+        explanation: "Biến cố đối $\\overline{E}$ là phần bù của $E$ trong $\\Omega$ nên $P(E) + P(\\overline{E}) = 1 \\implies P(\\overline{E}) = 1 - P(E)$.",
+        tip: "3 công cụ sắc bén từ Infographic: Bốc/chọn → Tổ hợp • Nhiều bước → Sơ đồ cây • \"Có ít nhất\" → Biến cố đối!"
+      }
+    ];
+
+    /* ==============================================================
+       6. SỔ TAY CÔNG THỨC (TRỌN BỘ 27 BÀI TOÁN 10 KNTT)
+       ============================================================== */
+    const HANDBOOK_DATA = [
+      { ch: "CH1", lesson: "Bài 1", title: "Mệnh đề", items: [
+        { lbl: "Phủ định lượng từ", math: "$\\overline{\\forall x \\in X, P(x)} \\iff \\exists x \\in X, \\overline{P(x)}$" },
+        { lbl: "Mệnh đề kéo theo", math: "$P \\Rightarrow Q$: $P$ là ĐỦ, $Q$ là CẦN (chỉ sai khi $P$ đúng, $Q$ sai)" },
+        { lbl: "Mệnh đề đảo", math: "Đảo của $P \\Rightarrow Q$ là $Q \\Rightarrow P$" },
+        { lbl: "Tương đương", math: "$P \\Leftrightarrow Q$: $P$ là điều kiện cần và đủ để có $Q$" }
+      ]},
+      { ch: "CH1", lesson: "Bài 2", title: "Tập hợp & Các phép toán", items: [
+        { lbl: "Giao / Hợp / Hiệu", math: "$S \\cap T$ (và)  |  $S \\cup T$ (hoặc)  |  $S \\setminus T$ (thuộc $S$, không thuộc $T$)" },
+        { lbl: "Phần bù (khi $T \\subset S$)", math: "$C_S T = S \\setminus T$" },
+        { lbl: "Công thức đếm hợp", math: "$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$" },
+        { lbl: "Tập rỗng", math: "$\\emptyset \\subset S\\ (\\forall S)$ và $\\emptyset \\ne \\{\\emptyset\\}$" }
+      ]},
+      { ch: "CH2", lesson: "Bài 3", title: "Bất phương trình bậc nhất hai ẩn", items: [
+        { lbl: "Dạng tổng quát", math: "$ax + by \\le c$ ($<, >, \\ge$), $a, b$ không đồng thời bằng $0$" },
+        { lbl: "Quy tắc đường bờ", math: "$\\le, \\ge$ vẽ nét LIỀN  |  $<, >$ vẽ nét ĐỨT" }
+      ]},
+      { ch: "CH2", lesson: "Bài 4", title: "Hệ bất phương trình bậc nhất hai ẩn", items: [
+        { lbl: "Miền nghiệm của hệ", math: "Giao các miền nghiệm của từng BPT (phần không bị gạch)" },
+        { lbl: "Tối ưu tuyến tính", math: "GTLN/GTNN của $F(x;y)=ax+by$ đạt tại ĐỈNH của miền đa giác" }
+      ]},
+      { ch: "CH3", lesson: "Bài 5", title: "GTLG của góc từ 0° đến 180°", items: [
+        { lbl: "Định nghĩa ($M(x_0; y_0)$)", math: "$\\sin\\alpha = y_0$, $\\cos\\alpha = x_0$, $\\tan\\alpha = \\dfrac{y_0}{x_0}\\ (\\alpha \\ne 90^\\circ)$, $\\cot\\alpha = \\dfrac{x_0}{y_0}\\ (\\alpha \\ne 0^\\circ, 180^\\circ)$" },
+        { lbl: "Góc bù nhau ($180^\\circ - \\alpha$)", math: "$\\sin(180^\\circ-\\alpha)=\\sin\\alpha$; còn $\\cos, \\tan, \\cot$ đều đổi dấu" },
+        { lbl: "Góc phụ nhau ($90^\\circ - \\alpha$)", math: "$\\sin \\leftrightarrow \\cos$, $\\tan \\leftrightarrow \\cot$ (cùng dấu)" },
+        { lbl: "Dấu góc tù ($90^\\circ < \\alpha < 180^\\circ$)", math: "Chỉ có $\\sin\\alpha > 0$; còn $\\cos\\alpha, \\tan\\alpha, \\cot\\alpha < 0$" }
+      ]},
+      { ch: "CH3", lesson: "Bài 6", title: "Hệ thức lượng trong tam giác", items: [
+        { lbl: "Định lí Côsin", math: "$a^2 = b^2 + c^2 - 2bc\\cos A$" },
+        { lbl: "Hệ quả Côsin", math: "$\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$" },
+        { lbl: "Định lí Sin", math: "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$" },
+        { lbl: "4 Công thức Diện tích", math: "$S = \\dfrac{1}{2}bc\\sin A = \\sqrt{p(p-a)(p-b)(p-c)} = pr = \\dfrac{abc}{4R}$" }
+      ]},
+      { ch: "CH4", lesson: "Bài 7", title: "Các khái niệm mở đầu về vectơ", items: [
+        { lbl: "Bằng nhau", math: "$\\vec{a} = \\vec{b} \\iff$ cùng hướng và $|\\vec{a}| = |\\vec{b}|$" },
+        { lbl: "Vectơ-không", math: "$|\\vec{0}| = 0$, cùng phương và cùng hướng với mọi vectơ" },
+        { lbl: "3 điểm thẳng hàng", math: "$A, B, C$ thẳng hàng $\\iff \\vec{AB}, \\vec{AC}$ cùng phương" }
+      ]},
+      { ch: "CH4", lesson: "Bài 8", title: "Tổng và hiệu của hai vectơ", items: [
+        { lbl: "Quy tắc 3 điểm & HBH", math: "$\\vec{AB} + \\vec{BC} = \\vec{AC}$  |  $\\vec{AB} + \\vec{AD} = \\vec{AC}$" },
+        { lbl: "Quy tắc hiệu (Sau trừ Trước)", math: "$\\vec{MN} = \\vec{ON} - \\vec{OM}$" },
+        { lbl: "Trung điểm / Trọng tâm", math: "$\\vec{IA} + \\vec{IB} = \\vec{0}$  |  $\\vec{GA} + \\vec{GB} + \\vec{GC} = \\vec{0}$" }
+      ]},
+      { ch: "CH4", lesson: "Bài 9", title: "Tích của một vectơ với một số", items: [
+        { lbl: "Hướng & Độ dài", math: "$k>0$: cùng hướng; $k<0$: ngược hướng; $|k\\vec{a}| = |k|\\cdot|\\vec{a}|$" },
+        { lbl: "Cùng phương & Phân tích", math: "$\\vec{a} = k\\vec{b}$ (Cấm viết $\\frac{\\vec{a}}{\\vec{b}}$!)  |  $\\vec{u} = x\\vec{a} + y\\vec{b}$ (duy nhất)" },
+        { lbl: "Mở rộng với $O$ bất kì", math: "$\\vec{OA}+\\vec{OB}=2\\vec{OI}$  |  $\\vec{OA}+\\vec{OB}+\\vec{OC}=3\\vec{OG}$" }
+      ]},
+      { ch: "CH4", lesson: "Bài 10", title: "Vectơ trong mặt phẳng tọa độ", items: [
+        { lbl: "Vectơ qua 2 điểm (Ngọn - Gốc)", math: "$\\vec{MN} = (x_N - x_M;\\ y_N - y_M)$" },
+        { lbl: "Khoảng cách", math: "$MN = \\sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$" },
+        { lbl: "Trung điểm & Trọng tâm", math: "$M\\left(\\dfrac{x_A+x_B}{2};\\dfrac{y_A+y_B}{2}\\right)$  |  $G\\left(\\dfrac{x_A+x_B+x_C}{3};\\dfrac{y_A+y_B+y_C}{3}\\right)$" }
+      ]},
+      { ch: "CH4", lesson: "Bài 11", title: "Tích vô hướng của hai vectơ", items: [
+        { lbl: "Định nghĩa hình học", math: "$\\vec{u}\\cdot\\vec{v} = |\\vec{u}|\\cdot|\\vec{v}|\\cdot\\cos(\\vec{u}, \\vec{v})$ (ra một SỐ)" },
+        { lbl: "Biểu thức tọa độ", math: "$\\vec{u}\\cdot\\vec{v} = xx' + yy'$  |  $\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 0$" },
+        { lbl: "Công của lực (Vật lí)", math: "$A = \\vec{F}\\cdot\\vec{MN} = |\\vec{F}|\\cdot|\\vec{MN}|\\cdot\\cos(\\vec{F}, \\vec{MN})$" }
+      ]},
+      { ch: "CH5", lesson: "Bài 12", title: "Số gần đúng và sai số", items: [
+        { lbl: "Sai số tuyệt đối & tương đối", math: "$\\Delta_a = |a - \\overline{a}| \\le d$  |  $\\delta_a = \\dfrac{\\Delta_a}{|a|} \\le \\dfrac{d}{|a|}$" },
+        { lbl: "Quy tắc quy tròn", math: "Làm tròn $a$ đến hàng thấp nhất mà $d < 1$ đơn vị hàng đó" }
+      ]},
+      { ch: "CH5", lesson: "Bài 13", title: "Các số đặc trưng đo xu thế trung tâm", items: [
+        { lbl: "Số trung bình", math: "$\\overline{x} = \\dfrac{x_1+...+x_n}{n}$ (bị lệch bởi nhiễu)" },
+        { lbl: "Trung vị / Tứ phân vị / Mốt", math: "$M_e = Q_2$, $Q_1$ (nửa trái), $Q_3$ (nửa phải) — không bị ảnh hưởng nhiễu; $M_0$ (tần số max)" }
+      ]},
+      { ch: "CH5", lesson: "Bài 14", title: "Các số đặc trưng đo độ phân tán", items: [
+        { lbl: "Biến thiên & Tứ phân vị", math: "$R = x_{\\max} - x_{\\min}$  |  $\\Delta_Q = Q_3 - Q_1$" },
+        { lbl: "Phương sai & Độ lệch chuẩn", math: "$s^2 = \\dfrac{1}{n}\\sum(x_i - \\overline{x})^2$,  $s = \\sqrt{s^2}$ (nhỏ = ổn định)" },
+        { lbl: "Ngưỡng giá trị bất thường", math: "$< Q_1 - 1,5\\Delta_Q$  hoặc  $> Q_3 + 1,5\\Delta_Q$" }
+      ]},
+      { ch: "CH6", lesson: "Bài 15", title: "Hàm số", items: [
+        { lbl: "Điều kiện TXĐ", math: "Mẫu $\\ne 0$  |  Trong căn bậc chẵn $\\ge 0$  |  Căn bậc lẻ: $\\mathbb{R}$" },
+        { lbl: "Đơn điệu trên $K$", math: "Đồng biến: $x_1<x_2 \\Rightarrow f(x_1)<f(x_2)$ | Nghịch biến: $f(x_1)>f(x_2)$" }
+      ]},
+      { ch: "CH6", lesson: "Bài 16", title: "Hàm số bậc hai", items: [
+        { lbl: "Đỉnh & Trục đối xứng", math: "$I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$  |  $x = -\\dfrac{b}{2a}$" },
+        { lbl: "Bề lõm & Cực trị", math: "$a > 0$: úp xuống/ngửa lên? Ngửa lên (GTNN) | $a < 0$: úp xuống (GTLN)" }
+      ]},
+      { ch: "CH6", lesson: "Bài 17", title: "Dấu của tam thức bậc hai", items: [
+        { lbl: "$\\Delta < 0$ hoặc $\\Delta = 0$", math: "Cùng dấu $a$ với mọi $x$ (trừ $x=-\\frac{b}{2a}$ khi $\\Delta=0$)" },
+        { lbl: "$\\Delta > 0$ ($x_1 < x_2$)", math: "Trong TRÁI dấu $a$  |  Ngoài CÙNG dấu $a$" }
+      ]},
+      { ch: "CH6", lesson: "Bài 18", title: "PT quy về phương trình bậc hai", items: [
+        { lbl: "Hai dạng cơ bản", math: "$\\sqrt{A} = \\sqrt{B}$  và  $\\sqrt{A} = B$" },
+        { lbl: "Quy trình bắt buộc", math: "Bình phương 2 vế → Giải PT bậc 2 → THỬ LẠI vào PT gốc!" }
+      ]},
+      { ch: "CH7", lesson: "Bài 19", title: "Phương trình đường thẳng", items: [
+        { lbl: "Đổi VTPT ↔ VTCP", math: "$\\vec{n}=(a;b) \\iff \\vec{u}=(-b;a)$ hoặc $(b;-a)$" },
+        { lbl: "PT Tổng quát (dùng $\\vec{n}$)", math: "$a(x - x_0) + b(y - y_0) = 0$" },
+        { lbl: "PT Tham số (dùng $\\vec{u}$)", math: "$x = x_0 + at,\\ y = y_0 + bt\\ (t \\in \\mathbb{R})$" }
+      ]},
+      { ch: "CH7", lesson: "Bài 20", title: "Vị trí tương đối, góc & khoảng cách", items: [
+        { lbl: "Vị trí tương đối", math: "Cắt: $\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}$ | Song song: $= \\ne$ | Trùng: $= =$" },
+        { lbl: "Góc giữa 2 đường thẳng", math: "$\\cos\\varphi = \\dfrac{|a_1a_2 + b_1b_2|}{\\sqrt{a_1^2+b_1^2}\\sqrt{a_2^2+b_2^2}}$ ($0^\\circ \\le \\varphi \\le 90^\\circ$)" },
+        { lbl: "Khoảng cách $d(M, \\Delta)$", math: "$d(M,\\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$" }
+      ]},
+      { ch: "CH7", lesson: "Bài 21", title: "Đường tròn trong mặt phẳng tọa độ", items: [
+        { lbl: "Dạng chuẩn", math: "$(x - a)^2 + (y - b)^2 = R^2$ (Tâm $I(a;b)$, BK $R$)" },
+        { lbl: "Dạng khai triển", math: "$x^2 + y^2 - 2ax - 2by + c = 0$ (ĐK: $a^2+b^2-c>0$, $R=\\sqrt{a^2+b^2-c}$)" },
+        { lbl: "Tiếp tuyến tại $M(x_0;y_0) \\in (C)$", math: "$(x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0$" }
+      ]},
+      { ch: "CH7", lesson: "Bài 22", title: "Ba đường Conic", items: [
+        { lbl: "Elip ($MF_1+MF_2=2a$)", math: "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$,  $a^2 = b^2 + c^2\\ (a>c>0)$" },
+        { lbl: "Hypebol ($|MF_1-MF_2|=2a$)", math: "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$,  $c^2 = a^2 + b^2\\ (c>a>0)$" },
+        { lbl: "Parabol ($MF = d(M,\\Delta)$)", math: "$y^2 = 2px\\ (p>0)$, $F\\left(\\frac{p}{2};0\\right)$, $\\Delta: x = -\\frac{p}{2}$" }
+      ]},
+      { ch: "CH8", lesson: "Bài 23", title: "Quy tắc đếm", items: [
+        { lbl: "Quy tắc cộng / nhân", math: "HOẶC (phương án rời): $n_1 + n_2$  |  VÀ (công đoạn liên tiếp): $m_1 \\cdot m_2$" }
+      ]},
+      { ch: "CH8", lesson: "Bài 24", title: "Hoán vị, chỉnh hợp & tổ hợp", items: [
+        { lbl: "Hoán vị (xếp hết)", math: "$P_n = n! = A_n^n$ ($0! = 1$)" },
+        { lbl: "Chỉnh hợp (CÓ thứ tự)", math: "$A_n^k = \\dfrac{n!}{(n-k)!}$" },
+        { lbl: "Tổ hợp (KHÔNG thứ tự)", math: "$C_n^k = \\dfrac{n!}{k!(n-k)!} = \\dfrac{A_n^k}{k!}$" }
+      ]},
+      { ch: "CH8", lesson: "Bài 25", title: "Nhị thức Newton", items: [
+        { lbl: "Số hạng tổng quát", math: "$C_n^k a^{n-k} b^k$ ($n+1$ số hạng, tổng mũ $= n$)" },
+        { lbl: "Hệ số bậc 4 & bậc 5", math: "$1,4,6,4,1$  |  $1,5,10,10,5,1$" }
+      ]},
+      { ch: "CH8", lesson: "Bài 26", title: "Biến cố & Xác suất cổ điển", items: [
+        { lbl: "Xác suất cổ điển", math: "$P(E) = \\dfrac{n(E)}{n(\\Omega)}$,  $0 \\le P(E) \\le 1$,  $P(\\Omega)=1$,  $P(\\emptyset)=0$" }
+      ]},
+      { ch: "CH8", lesson: "Bài 27", title: "Thực hành tính xác suất cổ điển", items: [
+        { lbl: "Biến cố đối (\"Có ít nhất\")", math: "$P(\\overline{E}) = 1 - P(E)$" }
+      ]}
+    ];
+
+    /* ==============================================================
+       7. APP CONTROLLER
+       ============================================================== */
+    const App = {
+      state: {
+        gameMode: "PRACTICE", // "TEACHER_HOST", "STUDENT_CLIENT", "PRACTICE", "CHALLENGE"
+        chapterFilter: "ALL",
+        noTimer: false,
+        rawPin: "583214",
+        pin: "583 214",
+        customBaseUrl: "",
+        playerName: "Học sinh",
+        questions: [],
+        currentIndex: 0,
+        totalQuestions: 20,
+        questionTimeLimit: 15,
+        remainingTime: 15,
+        timerInterval: null,
+        score: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        currentCombo: 0,
+        maxCombo: 0,
+        answered: false,
+        shuffledOptionsMap: {},
+        wrongItems: [],
+        players: [],
+        questionStats: [],
+        mqttClient: null,
+        mqttConnected: false,
+        reportSortMode: "RANK",
+        recallHidden: false
+      },
+
+      init() {
+        Confetti.init();
+        const totalEl = document.getElementById('homeTotalQCount');
+        if (totalEl) totalEl.innerText = FORMULA_QUESTION_BANK.length;
+
+        document.getElementById('btnMute').addEventListener('click', () => {
+          const isMuted = SoundEngine.toggle();
+          document.getElementById('btnMute').innerHTML = isMuted
+            ? '<i class="fa-solid fa-volume-xmark"></i>'
+            : '<i class="fa-solid fa-volume-high"></i>';
+          this.showToast(isMuted ? "🔇 Đã tắt âm thanh" : "🔊 Đã bật âm thanh");
+        });
+
+        document.getElementById('btnPresentation').addEventListener('click', () => {
+          document.body.classList.toggle('presentation-mode');
+          const active = document.body.classList.contains('presentation-mode');
+          document.getElementById('btnPresentation').classList.toggle('active', active);
+          this.showToast(active ? "📺 Đã bật Chế độ Máy chiếu" : "Đã tắt Chế độ Máy chiếu");
+        });
+
+        document.getElementById('btnHome').addEventListener('click', () => this.confirmHome());
+
+        this.renderPracticeChapters();
+        this.renderHandbook();
+
+        // Tự động nhận mã PIN khi học sinh quét QR
+        const urlParams = new URLSearchParams(window.location.search);
+        const pinFromUrl = urlParams.get('pin');
+        if (pinFromUrl) {
+          this.showJoinScreen();
+          const pinInput = document.getElementById('joinPinInput');
+          if (pinInput) {
+            pinInput.value = pinFromUrl;
+            pinInput.readOnly = true;
+            pinInput.style.borderColor = "var(--success)";
+          }
+          setTimeout(() => document.getElementById('joinNameInput')?.focus(), 250);
+        }
+      },
+
+      typeset() {
+        if (window.MathJax && MathJax.typesetPromise) {
+          MathJax.typesetPromise().catch(() => {});
+        }
+      },
+
+      showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id)?.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      showHome() {
+        clearInterval(this.state.timerInterval);
+        this.showScreen('screenHome');
+      },
+
+      confirmHome() {
+        const activeScreen = document.querySelector('.screen.active')?.id;
+        if (activeScreen === 'screenHome' || activeScreen === 'screenHandbook' || activeScreen === 'screenHistory' || activeScreen === 'screenPracticeSelect') {
+          this.showHome();
+          return;
+        }
+        this.showConfirmModal("VỀ TRANG CHỦ", "Bạn có chắc muốn thoát phiên ôn tập hiện tại?", () => this.showHome());
+      },
+
+      showToast(msg) {
+        const c = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-msg';
+        el.innerHTML = msg;
+        c.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.35s';
+          setTimeout(() => el.remove(), 350);
+        }, 2800);
+      },
+
+      showConfirmModal(title, msg, onConfirm) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMessage').innerText = msg;
+        document.getElementById('modalConfirmBtn').onclick = () => {
+          this.closeModal();
+          if (onConfirm) onConfirm();
+        };
+        document.getElementById('customConfirmModal').style.display = 'flex';
+      },
+
+      closeModal() {
+        document.getElementById('customConfirmModal').style.display = 'none';
+      },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      /* --- SỔ TAY CÔNG THỨC --- */
+      showHandbook() {
+        this.showScreen('screenHandbook');
+        this.renderHandbook();
+      },
+
+      toggleRecallMode() {
+        this.state.recallHidden = !this.state.recallHidden;
+        const btn = document.getElementById('btnToggleRecall');
+        const list = document.getElementById('handbookList');
+        const hint = document.getElementById('recallHint');
+        if (this.state.recallHidden) {
+          btn.innerHTML = '<i class="fa-solid fa-eye"></i> Hiện tất cả';
+          list.classList.add('recall-hidden');
+          hint.style.display = 'block';
+        } else {
+          btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Che công thức';
+          list.classList.remove('recall-hidden');
+          hint.style.display = 'none';
+        }
+        document.querySelectorAll('.formula-math').forEach(el => el.classList.remove('revealed'));
+      },
+
+      renderHandbook() {
+        const q = (document.getElementById('handbookSearch')?.value || '').trim().toLowerCase();
+        const ch = document.getElementById('handbookChapterFilter')?.value || 'ALL';
+        const container = document.getElementById('handbookList');
+        if (!container) return;
+
+        const filtered = HANDBOOK_DATA.filter(card => {
+          if (ch !== 'ALL' && card.ch !== ch) return false;
+          if (!q) return true;
+          const hay = (card.lesson + ' ' + card.title + ' ' + card.items.map(i => i.lbl + ' ' + i.math).join(' ')).toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:2rem;">Không tìm thấy công thức khớp từ khóa.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(card => `
+          <div class="formula-sheet-card">
+            <div class="formula-sheet-head">
+              <div class="formula-sheet-title"><span style="color:var(--accent);">${card.lesson}:</span> ${card.title}</div>
+              <button class="btn btn-secondary btn-sm" style="padding:0.35rem 0.7rem; font-size:0.75rem;" onclick="App.startPracticeByLesson('${card.lesson}')">
+                <i class="fa-solid fa-bolt"></i> Luyện bài này
+              </button>
+            </div>
+            ${card.items.map(item => `
+              <div class="formula-row">
+                <span class="formula-label">${item.lbl}:</span>
+                <span class="formula-math" onclick="this.classList.toggle('revealed')">${item.math}</span>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+
+        this.typeset();
+      },
+
+      /* --- CHỌN CHỦ ĐỀ LUYỆN TẬP --- */
+      showPracticeSelect() {
+        this.showScreen('screenPracticeSelect');
+      },
+
+      renderPracticeChapters() {
+        const grid = document.getElementById('practiceChaptersGrid');
+        if (!grid) return;
+
+        const allCount = FORMULA_QUESTION_BANK.length;
+        let html = `
+          <div class="chapter-card" style="border-color: rgba(245,158,11,0.5);" onclick="App.startPracticeChapter('ALL')">
+            <div class="ch-head"><span><i class="fa-solid fa-layer-group"></i> TỔNG HỢP</span><span>${allCount} câu</span></div>
+            <div class="ch-title">Tất cả 27 bài Toán 10</div>
+            <div class="ch-sub">Luyện trộn ngẫu nhiên toàn bộ công thức cả năm học (20 câu/lượt)</div>
+          </div>
+        `;
+
+        CHAPTERS.forEach(c => {
+          const count = FORMULA_QUESTION_BANK.filter(q => q.ch === c.id).length;
+          html += `
+            <div class="chapter-card" onclick="App.startPracticeChapter('${c.id}')">
+              <div class="ch-head"><span><i class="fa-solid ${c.icon}"></i> ${c.code}</span><span>${count} câu</span></div>
+              <div class="ch-title">${c.title}</div>
+              <div class="ch-sub">${c.desc}</div>
+            </div>
+          `;
+        });
+        grid.innerHTML = html;
+      },
+
+      startPracticeChapter(chId) {
+        SoundEngine.init();
+        SoundEngine.playStart();
+        const noTimer = document.getElementById('practiceNoTimer')?.checked ?? true;
+        this.state.gameMode = "PRACTICE";
+        this.state.chapterFilter = chId;
+        this.state.noTimer = noTimer;
+        this.state.playerName = "Tự luyện công thức";
+        this.state.questionTimeLimit = 20;
+
+        const pool = chId === "ALL"
+          ? this.shuffle(FORMULA_QUESTION_BANK).slice(0, 20)
+          : this.shuffle(FORMULA_QUESTION_BANK.filter(q => q.ch === chId));
+
+        this.state.questions = pool;
+        this.state.totalQuestions = pool.length;
+        this.state.players = [{ name: this.state.playerName, score: 0, correct: 0, wrong: 0, isBot: false }];
+        this.startSessionState();
+      },
+
+      startPracticeByLesson(lessonName) {
+        SoundEngine.init();
+        SoundEngine.playStart();
+        const pool = FORMULA_QUESTION_BANK.filter(q => q.lesson === lessonName);
+        if (pool.length === 0) {
+          this.showToast("Bài học này chưa có câu hỏi riêng, mở cả chủ đề!");
+          return;
+        }
+        this.state.gameMode = "PRACTICE";
+        this.state.noTimer = true;
+        this.state.playerName = `Ôn ${lessonName}`;
+        this.state.questions = this.shuffle(pool);
+        this.state.totalQuestions = this.state.questions.length;
+        this.state.players = [{ name: this.state.playerName, score: 0, correct: 0, wrong: 0, isBot: false }];
+        this.startSessionState();
+      },
+
+      startChallengeMode() {
+        SoundEngine.init();
+        SoundEngine.playStart();
+        this.state.gameMode = "CHALLENGE";
+        this.state.noTimer = false;
+        this.state.questionTimeLimit = 15;
+        this.state.playerName = "Thử thách 20 câu";
+        const nb = this.shuffle(FORMULA_QUESTION_BANK.filter(q => q.level === "Nhận biết")).slice(0, 14);
+        const th = this.shuffle(FORMULA_QUESTION_BANK.filter(q => q.level === "Thông hiểu")).slice(0, 6);
+        this.state.questions = [...nb, ...th];
+        this.state.totalQuestions = this.state.questions.length;
+        this.state.players = [{ name: this.state.playerName, score: 0, correct: 0, wrong: 0, isBot: false }];
+        this.startSessionState();
+      },
+
+      /* --- GIÁO VIÊN TẠO PHÒNG & QR --- */
+      showTeacherSetup() {
+        this.showScreen('screenTeacherSetup');
+      },
+
+      renderQrCode(rawPin) {
+        const qrBox = document.getElementById('lobbyQrCode');
+        if (!qrBox) return;
+        qrBox.innerHTML = "";
+
+        const isWeb = window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1');
+        const warningEl = document.getElementById('localQrWarning');
+        if (warningEl) warningEl.style.display = (isWeb || this.state.customBaseUrl) ? 'none' : 'block';
+
+        const baseUrl = this.state.customBaseUrl
+          ? this.state.customBaseUrl.split('?')[0]
+          : (window.location.protocol.startsWith('http') ? window.location.origin + window.location.pathname : window.location.href.split('?')[0]);
+
+        const joinUrl = `${baseUrl}?pin=${rawPin}`;
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrBox, {
+            text: joinUrl,
+            width: 140,
+            height: 140,
+            colorDark: "#070b14",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          qrBox.innerHTML = `<div style="padding:12px; color:#0f172a; font-weight:900;">PIN: ${this.state.pin}</div>`;
+        }
+      },
+
+      updateCustomQrUrl() {
+        const val = document.getElementById('customHostUrl')?.value.trim();
+        if (!val || !val.startsWith('http')) {
+          this.showToast("Vui lòng nhập đường dẫn hợp lệ bắt đầu bằng https:// hoặc http://");
+          return;
+        }
+        this.state.customBaseUrl = val;
+        this.renderQrCode(this.state.rawPin);
+        this.showToast("✅ Đã cập nhật mã QR theo đường dẫn web của bạn!");
+      },
+
+      createRoom() {
+        SoundEngine.init();
+        const rawPin = Math.floor(100000 + Math.random() * 900000).toString();
+        this.state.rawPin = rawPin;
+        this.state.pin = rawPin.substring(0, 3) + " " + rawPin.substring(3, 6);
+        this.state.gameMode = "TEACHER_HOST";
+        this.state.noTimer = false;
+        this.state.chapterFilter = document.getElementById('cfgChapter').value;
+        this.state.totalQuestions = parseInt(document.getElementById('cfgNumQuestions').value, 10);
+        this.state.questionTimeLimit = parseInt(document.getElementById('cfgQuestionTime').value, 10);
+
+        const chSel = document.getElementById('cfgChapter');
+        document.getElementById('lobbyScopeLabel').innerText = chSel.options[chSel.selectedIndex].text;
+        document.getElementById('lobbyPinDisplay').innerText = this.state.pin;
+
+        this.renderQrCode(rawPin);
+
+        const useDemo = document.getElementById('cfgIncludeDemoPlayers').checked;
+        this.state.players = useDemo
+          ? ["Nguyễn An", "Trần Minh Anh", "Lê Hoàng Nam", "Phạm Thanh Bình", "Võ Khánh Chi"].map(name => ({
+              name, score: 0, correct: 0, wrong: 0, isBot: true
+            }))
+          : [];
+
+        this.renderLobbyPlayers();
+        this.showScreen('screenTeacherLobby');
+        this.initTeacherMqtt(rawPin);
+      },
+
+      initTeacherMqtt(rawPin) {
+        const badge = document.getElementById('mqttConnectionBadge');
+        if (typeof Paho === 'undefined') {
+          if (badge) badge.innerHTML = '<i class="fa-solid fa-circle-check" style="color:var(--success);"></i> Chế độ Mô phỏng trên 1 thiết bị';
+          return;
+        }
+        try {
+          const clientId = "host_ct10_" + rawPin + "_" + Math.random().toString(16).slice(2, 8);
+          const client = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", clientId);
+          client.onMessageArrived = (msg) => {
+            try {
+              const data = JSON.parse(msg.payloadString);
+              if (data.action === "STUDENT_JOIN") {
+                const sName = (data.name || "").trim();
+                if (sName && !this.state.players.some(p => p.name === sName)) {
+                  this.state.players.push({ name: sName, score: 0, correct: 0, wrong: 0, isBot: false });
+                  SoundEngine.playCorrect();
+                  this.renderLobbyPlayers();
+                  this.showToast(`🎉 ${sName} vừa vào phòng!`);
+                }
+              } else if (data.action === "STUDENT_ANSWER") {
+                const s = this.state.players.find(p => p.name === data.name);
+                if (s) {
+                  if (typeof data.totalScore === 'number') {
+                    s.score = data.totalScore;
+                    s.correct = data.totalCorrect;
+                    s.wrong = data.totalWrong || 0;
+                  } else {
+                    s.score += data.points || 0;
+                    if (data.isCorrect) s.correct++; else s.wrong++;
+                  }
+                }
+                const st = this.state.questionStats[this.state.currentIndex];
+                if (st && data.chosenOriginalKey && st.counts[data.chosenOriginalKey] !== undefined) {
+                  st.counts[data.chosenOriginalKey]++;
+                  st.total++;
+                  if (data.isCorrect) st.correctCount++;
+                }
+              }
+            } catch (e) {}
+          };
+          client.connect({
+            useSSL: true,
+            timeout: 5,
+            onSuccess: () => {
+              this.state.mqttClient = client;
+              this.state.mqttConnected = true;
+              client.subscribe(`toan10_congthuc_${rawPin}/join`);
+              client.subscribe(`toan10_congthuc_${rawPin}/answers`);
+              if (badge) badge.innerHTML = '<i class="fa-solid fa-wifi" style="color:var(--success);"></i> Realtime sẵn sàng (Học sinh quét QR vào ngay)';
+            },
+            onFailure: () => {
+              if (badge) badge.innerHTML = '<i class="fa-solid fa-circle-info" style="color:var(--accent);"></i> Chế độ Mô phỏng trên 1 thiết bị (Offline/Preview)';
+            }
+          });
+        } catch (e) {
+          if (badge) badge.innerHTML = '<i class="fa-solid fa-circle-info" style="color:var(--accent);"></i> Chế độ Mô phỏng trên 1 thiết bị';
+        }
+      },
+
+      renderLobbyPlayers() {
+        const tbody = document.getElementById('playerTableBody');
+        document.getElementById('playerCount').innerText = this.state.players.length;
+        if (this.state.players.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:1.25rem;">Đang chờ học sinh tham gia...</td></tr>';
+          return;
+        }
+        tbody.innerHTML = this.state.players.map((p, idx) => `
+          <tr>
+            <td style="text-align:center; font-family:monospace; color:#94a3b8;">${String(idx + 1).padStart(2, '0')}</td>
+            <td style="font-weight:700; color:#fff;">${p.name} ${p.isBot ? '<span style="font-size:0.7rem; color:#64748b;">(Bot)</span>' : ''}</td>
+            <td style="text-align:center; color:var(--success); font-weight:700;"><i class="fa-solid fa-circle-check"></i> Sẵn sàng</td>
+          </tr>
+        `).join('');
+      },
+
+      /* --- HỌC SINH THAM GIA --- */
+      showJoinScreen() {
+        this.showScreen('screenJoin');
+      },
+
+      submitJoin() {
+        SoundEngine.init();
+        const pin = (document.getElementById('joinPinInput').value || '').trim().replace(/\s+/g, '');
+        const name = (document.getElementById('joinNameInput').value || '').trim();
+        if (!pin || pin.length < 4) {
+          this.showToast("Vui lòng nhập mã PIN phòng hợp lệ!");
+          return;
+        }
+        if (!name) {
+          this.showToast("Vui lòng nhập họ và tên của bạn!");
+          return;
+        }
+
+        this.state.rawPin = pin;
+        this.state.playerName = name;
+        this.state.gameMode = "STUDENT_CLIENT";
+        this.state.noTimer = false;
+        this.state.players = [{ name, score: 0, correct: 0, wrong: 0, isBot: false }];
+
+        document.getElementById('studentWaitingName').innerText = name;
+        document.getElementById('studentWaitingPin').innerText = pin.length === 6 ? `${pin.slice(0,3)} ${pin.slice(3,6)}` : pin;
+        this.showScreen('screenStudentWaiting');
+
+        if (typeof Paho === 'undefined') return;
+        try {
+          const clientId = "stu_ct10_" + Math.random().toString(16).slice(2, 8);
+          const client = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", clientId);
+          client.connect({
+            useSSL: true,
+            timeout: 5,
+            onSuccess: () => {
+              this.state.mqttClient = client;
+              this.state.mqttConnected = true;
+              const joinMsg = new Paho.MQTT.Message(JSON.stringify({ action: "STUDENT_JOIN", name }));
+              joinMsg.destinationName = `toan10_congthuc_${pin}/join`;
+              client.send(joinMsg);
+
+              client.subscribe(`toan10_congthuc_${pin}/control`);
+              client.onMessageArrived = (m) => {
+                try {
+                  const cmd = JSON.parse(m.payloadString);
+                  if (cmd.action === "GAME_START") {
+                    this.state.questions = cmd.questions;
+                    this.state.totalQuestions = cmd.questions.length;
+                    this.state.questionTimeLimit = cmd.timeLimit || 15;
+                    this.syncPlayersFromServer(cmd.players || []);
+                    this.startSessionState();
+                  } else if (cmd.action === "SHOW_LEADERBOARD") {
+                    if (cmd.players) this.syncPlayersFromServer(cmd.players);
+                    this.showRoundLeaderboard();
+                  } else if (cmd.action === "NEXT_QUESTION") {
+                    this.state.currentIndex = cmd.questionIndex;
+                    this.showScreen('screenGameplay');
+                    this.loadCurrentQuestion();
+                  } else if (cmd.action === "GAME_FINISH") {
+                    if (cmd.players) this.syncPlayersFromServer(cmd.players);
+                    this.finishGame();
+                  }
+                } catch (e) {}
+              };
+              this.showToast("✅ Đã kết nối vào phòng của Thầy/Cô!");
+            },
+            onFailure: () => this.showToast("⚠️ Không thể kết nối Realtime, vui lòng kiểm tra Internet.")
+          });
+        } catch (e) {}
+      },
+
+      startHostGame() {
+        SoundEngine.init();
+        SoundEngine.playStart();
+        const ch = this.state.chapterFilter;
+        const pool = ch === "ALL"
+          ? this.shuffle(FORMULA_QUESTION_BANK)
+          : this.shuffle(FORMULA_QUESTION_BANK.filter(q => q.ch === ch));
+
+        this.state.questions = pool.slice(0, Math.min(this.state.totalQuestions, pool.length));
+        this.state.totalQuestions = this.state.questions.length;
+
+        if (this.state.mqttClient && this.state.mqttConnected) {
+          try {
+            const msg = new Paho.MQTT.Message(JSON.stringify({
+              action: "GAME_START",
+              questions: this.state.questions,
+              players: this.state.players,
+              timeLimit: this.state.questionTimeLimit
+            }));
+            msg.destinationName = `toan10_congthuc_${this.state.rawPin}/control`;
+            this.state.mqttClient.send(msg);
+          } catch (e) {}
+        }
+
+        this.startSessionState();
+      },
+
+      startSessionState() {
+        this.state.currentIndex = 0;
+        this.state.score = 0;
+        this.state.correctCount = 0;
+        this.state.wrongCount = 0;
+        this.state.currentCombo = 0;
+        this.state.maxCombo = 0;
+        this.state.wrongItems = [];
+        this.state.questionStats = this.state.questions.map(q => ({
+          id: q.id, counts: { A: 0, B: 0, C: 0, D: 0 }, correctCount: 0, total: 0
+        }));
+
+        this.showScreen('screenGameplay');
+        this.loadCurrentQuestion();
+      },
+
+      /* --- GAMEPLAY & TIMER --- */
+      loadCurrentQuestion() {
+        clearInterval(this.state.timerInterval);
+        this.state.answered = false;
+
+        const q = this.state.questions[this.state.currentIndex];
+        const isFinal = this.state.currentIndex === this.state.totalQuestions - 1;
+
+        document.getElementById('qCounterDisplay').innerText =
+          `CÂU ${String(this.state.currentIndex + 1).padStart(2, '0')} / ${String(this.state.totalQuestions).padStart(2, '0')}`;
+        document.getElementById('liveScorePill').innerText = `${this.state.score.toLocaleString()} đ`;
+        document.getElementById('finalShowdownBadge').style.display = isFinal ? 'inline-block' : 'none';
+        document.getElementById('progressBarFill').style.width = `${(this.state.currentIndex / this.state.totalQuestions) * 100}%`;
+
+        document.getElementById('qLesson').innerText = q.lesson;
+        document.getElementById('qCategory').innerText = q.category;
+        document.getElementById('qTypeTag').innerText = q.qType || "Công thức";
+        document.getElementById('qLevel').innerText = q.level;
+        document.getElementById('qQuestionText').innerHTML = q.question;
+
+        const svgBox = document.getElementById('qSvgContainer');
+        const svg = renderSvgDiagram(q.svgType);
+        if (svg) {
+          svgBox.innerHTML = svg;
+          svgBox.style.display = 'flex';
+        } else {
+          svgBox.innerHTML = '';
+          svgBox.style.display = 'none';
+        }
+
+        document.getElementById('feedbackBanner').style.display = 'none';
+        document.getElementById('explanationCard').classList.remove('active');
+        document.getElementById('btnNextQuestion').style.display = 'none';
+        document.getElementById('studentWaitNextBox').style.display = 'none';
+
+        // Xáo trộn vị trí đáp án A/B/C/D nhưng luôn map chính xác đáp án đúng
+        const shuffledKeys = this.shuffle(['A', 'B', 'C', 'D']);
+        this.state.shuffledOptionsMap = {};
+        ['A', 'B', 'C', 'D'].forEach((letter, i) => {
+          const origKey = shuffledKeys[i];
+          const text = q.options[origKey];
+          this.state.shuffledOptionsMap[letter] = {
+            originalKey: origKey,
+            isCorrect: origKey === q.answer,
+            text
+          };
+          const btn = document.querySelector(`.ans-${letter.toLowerCase()}`);
+          btn.className = `ans-btn ans-${letter.toLowerCase()}`;
+          btn.disabled = false;
+          document.getElementById(`ansText${letter}`).innerHTML = text;
+        });
+
+        this.typeset();
+
+        const timerBadge = document.getElementById('timerBadge');
+        const timerText = document.getElementById('timerText');
+        timerBadge.classList.remove('urgent');
+
+        if (this.state.noTimer) {
+          timerText.innerText = "∞ Tự do";
+        } else {
+          this.startTimer(this.state.questionTimeLimit);
+        }
+      },
+
+      startTimer(seconds) {
+        this.state.remainingTime = seconds;
+        const badge = document.getElementById('timerBadge');
+        const text = document.getElementById('timerText');
+        badge.classList.remove('urgent');
+        text.innerText = `00:${String(seconds).padStart(2, '0')}`;
+
+        this.state.timerInterval = setInterval(() => {
+          this.state.remainingTime--;
+          const r = this.state.remainingTime;
+          if (r <= 5 && r > 0) {
+            badge.classList.add('urgent');
+            SoundEngine.playTick();
+          }
+          text.innerText = `00:${String(Math.max(0, r)).padStart(2, '0')}`;
+          if (r <= 0) {
+            clearInterval(this.state.timerInterval);
+            this.handleTimeout();
+          }
+        }, 1000);
+      },
+
+      handleSelectAnswer(chosenLetter) {
+        if (this.state.answered) return;
+        this.state.answered = true;
+        clearInterval(this.state.timerInterval);
+
+        const q = this.state.questions[this.state.currentIndex];
+        const chosen = this.state.shuffledOptionsMap[chosenLetter];
+        const isCorrect = chosen.isCorrect;
+
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const btn = document.querySelector(`.ans-${letter.toLowerCase()}`);
+          btn.disabled = true;
+          if (this.state.shuffledOptionsMap[letter].isCorrect) btn.classList.add('correct-highlight');
+          else if (letter === chosenLetter && !isCorrect) btn.classList.add('wrong-highlight');
+        });
+
+        let earned = 0;
+        const fb = document.getElementById('feedbackBanner');
+
+        if (isCorrect) {
+          this.state.correctCount++;
+          this.state.currentCombo++;
+          this.state.maxCombo = Math.max(this.state.maxCombo, this.state.currentCombo);
+
+          const speedRatio = this.state.noTimer ? 0.6 : Math.max(0, this.state.remainingTime / this.state.questionTimeLimit);
+          earned = Math.round(500 + 500 * speedRatio);
+          this.state.score += earned;
+
+          SoundEngine.playCorrect();
+          Confetti.fire();
+
+          const comboTag = this.state.currentCombo >= 5
+            ? `<span class="combo-badge">🔥 SUPER COMBO x${this.state.currentCombo}</span>`
+            : (this.state.currentCombo >= 2 ? `<span class="combo-badge">🔥 COMBO x${this.state.currentCombo}</span>` : '');
+          const speedTag = (!this.state.noTimer && speedRatio >= 0.7)
+            ? `<span class="speed-badge">⚡ SPEED BONUS!</span>` : '';
+
+          fb.innerHTML = `<span style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> CHÍNH XÁC!</span> <span style="color:var(--accent);">+${earned} đ</span> ${speedTag} ${comboTag}`;
+        } else {
+          this.state.wrongCount++;
+          this.state.currentCombo = 0;
+          this.state.wrongItems.push({ q, chosenText: chosen.text });
+          SoundEngine.playWrong();
+
+          const qCard = document.getElementById('questionCard');
+          qCard.classList.remove('shake-anim');
+          void qCard.offsetWidth;
+          qCard.classList.add('shake-anim');
+
+          fb.innerHTML = `<span style="color:var(--danger);"><i class="fa-solid fa-circle-xmark"></i> CHƯA CHÍNH XÁC!</span>`;
+        }
+
+        fb.style.display = 'flex';
+        document.getElementById('liveScorePill').innerText = `${this.state.score.toLocaleString()} đ`;
+
+        this.updateLocalPlayerAndBroadcast(q, chosen.originalKey, isCorrect, earned);
+        this.simulateBots(q, chosen.originalKey, isCorrect);
+        this.showExplanation(q);
+      },
+
+      handleTimeout() {
+        if (this.state.answered) return;
+        this.state.answered = true;
+        const q = this.state.questions[this.state.currentIndex];
+        this.state.wrongCount++;
+        this.state.currentCombo = 0;
+        this.state.wrongItems.push({ q, chosenText: "⏰ Hết thời gian" });
+        SoundEngine.playWrong();
+
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const btn = document.querySelector(`.ans-${letter.toLowerCase()}`);
+          btn.disabled = true;
+          if (this.state.shuffledOptionsMap[letter].isCorrect) btn.classList.add('correct-highlight');
+        });
+
+        const fb = document.getElementById('feedbackBanner');
+        fb.innerHTML = `<span style="color:var(--danger);"><i class="fa-solid fa-clock"></i> HẾT GIỜ! (+0 đ)</span>`;
+        fb.style.display = 'flex';
+
+        this.updateLocalPlayerAndBroadcast(q, null, false, 0);
+        this.simulateBots(q, null, false);
+        this.showExplanation(q);
+      },
+
+      updateLocalPlayerAndBroadcast(q, origKey, isCorrect, earned) {
+        const me = this.state.players.find(p => p.name === this.state.playerName && !p.isBot);
+        if (me) {
+          me.score = this.state.score;
+          me.correct = this.state.correctCount;
+          me.wrong = this.state.wrongCount;
+        }
+        if (this.state.gameMode === "STUDENT_CLIENT" && this.state.mqttClient && this.state.mqttConnected) {
+          try {
+            const msg = new Paho.MQTT.Message(JSON.stringify({
+              action: "STUDENT_ANSWER",
+              name: this.state.playerName,
+              chosenOriginalKey: origKey,
+              isCorrect,
+              points: earned,
+              totalScore: this.state.score,
+              totalCorrect: this.state.correctCount,
+              totalWrong: this.state.wrongCount
+            }));
+            msg.destinationName = `toan10_congthuc_${this.state.rawPin}/answers`;
+            this.state.mqttClient.send(msg);
+          } catch (e) {}
+        }
+      },
+
+      simulateBots(q, userOrigKey, userIsCorrect) {
+        const st = this.state.questionStats[this.state.currentIndex];
+        if (!st) return;
+        if (userOrigKey && st.counts[userOrigKey] !== undefined) {
+          st.counts[userOrigKey]++;
+          st.total++;
+          if (userIsCorrect) st.correctCount++;
+        }
+        this.state.players.forEach(p => {
+          if (!p.isBot) return;
+          const ok = Math.random() < (q.level === "Nhận biết" ? 0.78 : 0.6);
+          st.total++;
+          if (ok) {
+            p.score += Math.round(550 + Math.random() * 400);
+            p.correct++;
+            st.correctCount++;
+            st.counts[q.answer]++;
+          } else {
+            p.wrong++;
+            const wrongs = ['A', 'B', 'C', 'D'].filter(k => k !== q.answer);
+            st.counts[wrongs[Math.floor(Math.random() * wrongs.length)]]++;
+          }
+        });
+      },
+
+      syncPlayersFromServer(serverPlayers) {
+        serverPlayers.forEach(sp => {
+          const local = this.state.players.find(p => p.name === sp.name);
+          if (local) {
+            if (local.name === this.state.playerName && this.state.gameMode === "STUDENT_CLIENT") {
+              local.score = Math.max(local.score, sp.score || 0, this.state.score);
+              local.correct = Math.max(local.correct, sp.correct || 0, this.state.correctCount);
+              local.wrong = Math.max(local.wrong, sp.wrong || 0, this.state.wrongCount);
+            } else {
+              local.score = sp.score || 0;
+              local.correct = sp.correct || 0;
+              local.wrong = sp.wrong || 0;
+            }
+          } else {
+            this.state.players.push({ name: sp.name, score: sp.score || 0, correct: sp.correct || 0, wrong: sp.wrong || 0, isBot: !!sp.isBot });
+          }
+        });
+      },
+
+      showExplanation(q) {
+        let displayLetter = 'A';
+        for (const [letter, obj] of Object.entries(this.state.shuffledOptionsMap)) {
+          if (obj.originalKey === q.answer) {
+            displayLetter = letter;
+            break;
+          }
+        }
+        document.getElementById('expCorrectAnswer').innerText = displayLetter;
+        document.getElementById('expText').innerHTML = q.explanation;
+
+        const tipBox = document.getElementById('expTipBox');
+        if (q.tip) {
+          tipBox.innerHTML = `<i class="fa-solid fa-star"></i> ${q.tip}`;
+          tipBox.style.display = 'block';
+        } else {
+          tipBox.style.display = 'none';
+        }
+
+        document.getElementById('explanationCard').classList.add('active');
+
+        const btnNext = document.getElementById('btnNextQuestion');
+        const waitBox = document.getElementById('studentWaitNextBox');
+        if (this.state.gameMode === "STUDENT_CLIENT") {
+          btnNext.style.display = 'none';
+          waitBox.style.display = 'flex';
+        } else {
+          btnNext.style.display = 'inline-flex';
+          btnNext.innerHTML = (this.state.currentIndex === this.state.totalQuestions - 1)
+            ? 'XEM KẾT QUẢ <i class="fa-solid fa-trophy"></i>'
+            : 'CÂU TIẾP THEO <i class="fa-solid fa-forward"></i>';
+          waitBox.style.display = 'none';
+        }
+
+        this.typeset();
+      },
+
+      goToNextQuestion() {
+        if (this.state.gameMode === "STUDENT_CLIENT") return;
+        if (this.state.gameMode === "TEACHER_HOST") {
+          if (this.state.mqttClient && this.state.mqttConnected) {
+            try {
+              const msg = new Paho.MQTT.Message(JSON.stringify({
+                action: "SHOW_LEADERBOARD",
+                players: this.state.players
+              }));
+              msg.destinationName = `toan10_congthuc_${this.state.rawPin}/control`;
+              this.state.mqttClient.send(msg);
+            } catch (e) {}
+          }
+          this.showRoundLeaderboard();
+        } else {
+          this.advanceNext();
+        }
+      },
+
+      showRoundLeaderboard() {
+        this.showScreen('screenRoundLeaderboard');
+        const sorted = [...this.state.players].sort((a, b) => b.score - a.score).slice(0, 5);
+        const medals = ["🥇", "🥈", "🥉", "4", "5"];
+
+        document.getElementById('roundLeaderboardTable').innerHTML = sorted.map((p, idx) => {
+          const isMe = p.name === this.state.playerName && !p.isBot;
+          return `
+            <tr>
+              <td class="rank-cell">${medals[idx]}</td>
+              <td style="color:${p.isBot ? '#cbd5e1' : 'var(--accent)'};">
+                ${p.name} ${isMe ? '<span style="font-size:0.75rem; background:rgba(99,102,241,0.3); padding:2px 8px; border-radius:10px; color:#a5b4fc;">BẠN</span>' : ''}
+              </td>
+              <td class="score-cell">${p.score.toLocaleString()}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const distBox = document.getElementById('distractorAnalysisBox');
+        const tCtrl = document.getElementById('teacherRoundControlBox');
+        const sWait = document.getElementById('studentWaitRoundBox');
+
+        if (this.state.gameMode === "STUDENT_CLIENT") {
+          tCtrl.style.display = 'none';
+          sWait.style.display = 'flex';
+          distBox.style.display = 'none';
+        } else {
+          tCtrl.style.display = 'block';
+          sWait.style.display = 'none';
+          if (this.state.gameMode === "TEACHER_HOST") {
+            distBox.style.display = 'block';
+            const st = this.state.questionStats[this.state.currentIndex];
+            const total = Math.max(1, st.total || 0);
+            const pct = k => Math.round(((st.counts[k] || 0) / total) * 100);
+            document.getElementById('distractorStats').innerHTML =
+              `<span>A: ${pct('A')}%</span> | <span>B: ${pct('B')}%</span> | <span>C: ${pct('C')}%</span> | <span>D: ${pct('D')}%</span>`;
+            const q = this.state.questions[this.state.currentIndex];
+            const trap = ['A', 'B', 'C', 'D'].some(k => k !== q.answer && (st.counts[k] || 0) / total >= 0.25);
+            document.getElementById('distractorWarning').style.display = trap ? 'block' : 'none';
+          } else {
+            distBox.style.display = 'none';
+          }
+        }
+      },
+
+      continueFromLeaderboard() {
+        const nextIdx = this.state.currentIndex + 1;
+        if (this.state.gameMode === "TEACHER_HOST") {
+          if (nextIdx >= this.state.totalQuestions) {
+            if (this.state.mqttClient && this.state.mqttConnected) {
+              try {
+                const fin = new Paho.MQTT.Message(JSON.stringify({ action: "GAME_FINISH", players: this.state.players }));
+                fin.destinationName = `toan10_congthuc_${this.state.rawPin}/control`;
+                this.state.mqttClient.send(fin);
+              } catch (e) {}
+            }
+            this.finishGame();
+          } else {
+            if (this.state.mqttClient && this.state.mqttConnected) {
+              try {
+                const nxt = new Paho.MQTT.Message(JSON.stringify({ action: "NEXT_QUESTION", questionIndex: nextIdx }));
+                nxt.destinationName = `toan10_congthuc_${this.state.rawPin}/control`;
+                this.state.mqttClient.send(nxt);
+              } catch (e) {}
+            }
+            this.state.currentIndex = nextIdx;
+            this.showScreen('screenGameplay');
+            this.loadCurrentQuestion();
+          }
+        } else {
+          this.advanceNext();
+        }
+      },
+
+      advanceNext() {
+        this.state.currentIndex++;
+        if (this.state.currentIndex >= this.state.totalQuestions) this.finishGame();
+        else {
+          this.showScreen('screenGameplay');
+          this.loadCurrentQuestion();
+        }
+      },
+
+      /* --- KẾT QUẢ CUỐI & BÁO CÁO EXCEL A->Z --- */
+      finishGame() {
+        clearInterval(this.state.timerInterval);
+        SoundEngine.playVictory();
+        Confetti.fire();
+        this.showScreen('screenFinalResults');
+
+        const reviewSec = document.getElementById('wrongReviewSection');
+        const reportSec = document.getElementById('teacherReportSection');
+
+        if (this.state.gameMode === "TEACHER_HOST") {
+          const sorted = [...this.state.players].sort((a, b) => b.score - a.score);
+          const top = sorted[0] || { name: "---", score: 0 };
+          const totalPossible = Math.max(1, sorted.length * this.state.totalQuestions);
+          const classAcc = Math.round((sorted.reduce((s, p) => s + p.correct, 0) / totalPossible) * 100);
+
+          document.getElementById('finalScoreLabel').innerText = "Điểm cao nhất";
+          document.getElementById('finalScoreDisplay').innerText = top.score.toLocaleString();
+          document.getElementById('finalAccuracyLabel').innerText = "Chính xác cả lớp";
+          document.getElementById('finalAccuracyDisplay').innerText = `${classAcc}%`;
+          document.getElementById('finalComboLabel').innerText = "Quán quân";
+          document.getElementById('finalMaxComboDisplay').innerText = top.name;
+
+          document.getElementById('finalBadgesContainer').innerHTML = `
+            <div class="badge-chip"><i class="fa-solid fa-crown"></i> Vô địch: ${top.name}</div>
+            <div class="badge-chip"><i class="fa-solid fa-users"></i> Sĩ số: ${sorted.length} HS</div>
+            <div class="badge-chip"><i class="fa-solid fa-list-check"></i> ${this.state.totalQuestions} công thức</div>
+          `;
+          reviewSec.style.display = 'none';
+          reportSec.style.display = 'block';
+          this.renderTeacherReportTable();
+        } else {
+          const acc = Math.round((this.state.correctCount / Math.max(1, this.state.totalQuestions)) * 100);
+          document.getElementById('finalScoreLabel').innerText = "Tổng điểm";
+          document.getElementById('finalScoreDisplay').innerText = this.state.score.toLocaleString();
+          document.getElementById('finalAccuracyLabel').innerText = "Chính xác";
+          document.getElementById('finalAccuracyDisplay').innerText = `${acc}%`;
+          document.getElementById('finalComboLabel').innerText = "Combo cao nhất";
+          document.getElementById('finalMaxComboDisplay').innerText = `x${this.state.maxCombo}`;
+
+          const badges = [];
+          if (acc === 100) badges.push("🏆 BẬC THẦY CÔNG THỨC");
+          if (acc >= 80) badges.push("🎯 NHỚ CHUẨN XÁC");
+          if (this.state.maxCombo >= 5) badges.push("🔥 COMBO MASTER");
+          if (this.state.score >= this.state.totalQuestions * 800) badges.push("⚡ PHẢN XẠ SIÊU TỐC");
+          badges.push("📘 CHINH PHỤC TOÁN 10");
+          document.getElementById('finalBadgesContainer').innerHTML = badges.map(b => `<div class="badge-chip">${b}</div>`).join('');
+
+          if (this.state.wrongItems.length > 0) {
+            reviewSec.style.display = 'block';
+            document.getElementById('wrongCountLabel').innerText = this.state.wrongItems.length;
+            document.getElementById('wrongReviewList').innerHTML = this.state.wrongItems.map(item => `
+              <div class="review-item">
+                <div style="font-size:0.78rem; color:var(--accent); font-weight:800; margin-bottom:4px;">${item.q.lesson} • ${item.q.category}</div>
+                <div style="font-weight:700; margin-bottom:6px;">${item.q.question}</div>
+                <div style="font-size:0.88rem; color:#6ee7b7;"><b>Đáp án đúng:</b> ${item.q.options[item.q.answer]}</div>
+                ${item.q.tip ? `<div style="font-size:0.82rem; color:#fde68a; margin-top:4px;">💡 ${item.q.tip}</div>` : ''}
+              </div>
+            `).join('');
+            this.typeset();
+          } else {
+            reviewSec.style.display = 'none';
+          }
+
+          reportSec.style.display = (this.state.gameMode === "STUDENT_CLIENT" && this.state.players.length > 0) ? 'block' : 'none';
+          if (reportSec.style.display === 'block') this.renderTeacherReportTable();
+
+          this.saveHistory({
+            date: new Date().toLocaleDateString('vi-VN'),
+            name: this.state.playerName,
+            score: this.state.score,
+            correct: `${this.state.correctCount}/${this.state.totalQuestions}`,
+            accuracy: `${acc}%`
+          });
+        }
+      },
+
+      getVietnameseSortKey(fullName) {
+        const parts = (fullName || "").trim().split(/\s+/);
+        const firstName = parts[parts.length - 1] || "";
+        const rest = parts.slice(0, -1).join(' ');
+        return `${firstName} ${rest}`.toLowerCase();
+      },
+
+      toggleTeacherReportSort() {
+        this.state.reportSortMode = this.state.reportSortMode === "RANK" ? "AZ" : "RANK";
+        document.getElementById('btnSortMode').innerHTML = this.state.reportSortMode === "AZ"
+          ? '<i class="fa-solid fa-arrow-down-9-1"></i> Xếp theo Điểm'
+          : '<i class="fa-solid fa-arrow-down-a-z"></i> Xếp A → Z';
+        this.renderTeacherReportTable();
+      },
+
+      renderTeacherReportTable() {
+        const tbody = document.getElementById('teacherReportTbody');
+        if (!tbody) return;
+        const list = [...this.state.players];
+        if (this.state.reportSortMode === "AZ") {
+          list.sort((a, b) => this.getVietnameseSortKey(a.name).localeCompare(this.getVietnameseSortKey(b.name), 'vi'));
+        } else {
+          list.sort((a, b) => b.score - a.score);
+        }
+
+        tbody.innerHTML = list.map((p, idx) => {
+          const acc = Math.round(((p.correct || 0) / Math.max(1, this.state.totalQuestions)) * 100);
+          const medal = this.state.reportSortMode === "RANK" ? (idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : "") : "";
+          const badge = acc >= 85 ? '<span style="color:#10b981;font-weight:800;">Thuộc bài</span>'
+            : acc >= 65 ? '<span style="color:#38bdf8;font-weight:800;">Khá vững</span>'
+            : '<span style="color:#f59e0b;font-weight:800;">Cần ôn thêm</span>';
+          return `
+            <tr>
+              <td style="text-align:center; font-family:monospace; color:#94a3b8;">${String(idx + 1).padStart(2, '0')}</td>
+              <td><b>${medal}${p.name}</b></td>
+              <td style="text-align:right; color:var(--accent); font-family:monospace; font-weight:800;">${(p.score || 0).toLocaleString()}</td>
+              <td style="text-align:center;">${p.correct || 0}/${this.state.totalQuestions}</td>
+              <td style="text-align:center; font-weight:700;">${acc}%</td>
+              <td style="text-align:center; font-size:0.82rem;">${badge}</td>
+            </tr>
+          `;
+        }).join('');
+      },
+
+      exportTableToExcelAZ() {
+        const sortedAZ = [...this.state.players].sort((a, b) =>
+          this.getVietnameseSortKey(a.name).localeCompare(this.getVietnameseSortKey(b.name), 'vi')
+        );
+        if (sortedAZ.length === 0) {
+          this.showToast("Chưa có dữ liệu học sinh để xuất file!");
+          return;
+        }
+        let csv = "\uFEFF";
+        csv += "BẢNG KẾT QUẢ ÔN TẬP CÔNG THỨC TOÁN 10 (INFOGRAPHIC KNTT)\n";
+        csv += `Mã phòng: ${this.state.pin} | Ngày: ${new Date().toLocaleDateString('vi-VN')} | Số câu: ${this.state.totalQuestions}\n\n`;
+        csv += "STT,Họ và tên,Điểm số,Số câu đúng,Số câu sai,Tổng câu,Tỉ lệ (%),Mức độ nắm công thức\n";
+        sortedAZ.forEach((p, idx) => {
+          const c = p.correct || 0;
+          const t = this.state.totalQuestions;
+          const w = p.wrong != null ? p.wrong : t - c;
+          const acc = Math.round((c / Math.max(1, t)) * 100);
+          const lbl = acc >= 85 ? "Thuộc bài" : acc >= 65 ? "Khá vững" : "Cần ôn thêm";
+          csv += `${idx + 1},"${p.name.replace(/"/g, '""')}",${p.score || 0},${c},${w},${t},${acc}%,${lbl}\n`;
+        });
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CongThuc_Toan10_AZ_PIN_${this.state.rawPin}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.showToast("📥 Đã xuất Excel danh sách A → Z!");
+      },
+
+      copyTeacherReportTable() {
+        const sortedAZ = [...this.state.players].sort((a, b) =>
+          this.getVietnameseSortKey(a.name).localeCompare(this.getVietnameseSortKey(b.name), 'vi')
+        );
+        let text = `KẾT QUẢ ÔN TẬP CÔNG THỨC TOÁN 10 (PHÒNG ${this.state.pin})\nSTT\tHọ và tên\tĐiểm\tĐúng/Tổng\tTỉ lệ\n`;
+        sortedAZ.forEach((p, i) => {
+          const acc = Math.round(((p.correct || 0) / Math.max(1, this.state.totalQuestions)) * 100);
+          text += `${i + 1}\t${p.name}\t${p.score || 0}\t${p.correct || 0}/${this.state.totalQuestions}\t${acc}%\n`;
+        });
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          this.showToast("📋 Đã sao chép bảng điểm A → Z!");
+        } catch (e) {
+          this.showToast("Không thể sao chép tự động.");
+        }
+        document.body.removeChild(ta);
+      },
+
+      restartSameGame() {
+        if (this.state.gameMode === "TEACHER_HOST") this.startHostGame();
+        else if (this.state.gameMode === "CHALLENGE") this.startChallengeMode();
+        else this.startSessionState();
+      },
+
+      /* --- LOCAL STORAGE --- */
+      saveHistory(rec) {
+        try {
+          const arr = JSON.parse(localStorage.getItem('toan10_congthuc_history') || '[]');
+          arr.unshift(rec);
+          if (arr.length > 25) arr.pop();
+          localStorage.setItem('toan10_congthuc_history', JSON.stringify(arr));
+        } catch (e) {}
+      },
+
+      showHistoryScreen() {
+        this.showScreen('screenHistory');
+        const tbody = document.getElementById('historyTbody');
+        const empty = document.getElementById('historyEmpty');
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem('toan10_congthuc_history') || '[]'); } catch (e) {}
+        if (arr.length === 0) {
+          tbody.innerHTML = '';
+          empty.style.display = 'block';
+          return;
+        }
+        empty.style.display = 'none';
+        tbody.innerHTML = arr.map(r => `
+          <tr>
+            <td style="color:#94a3b8;">${r.date}</td>
+            <td style="font-weight:700; color:#fff;">${r.name}</td>
+            <td style="text-align:right; color:var(--accent); font-family:monospace; font-weight:800;">${(r.score || 0).toLocaleString()}</td>
+            <td style="text-align:center;">${r.correct}</td>
+            <td style="text-align:center; color:var(--success); font-weight:700;">${r.accuracy}</td>
+          </tr>
+        `).join('');
+      },
+
+      confirmClearHistory() {
+        this.showConfirmModal("XÓA LỊCH SỬ", "Bạn có chắc muốn xóa toàn bộ lịch sử ôn tập công thức đã lưu trên thiết bị?", () => {
+          localStorage.removeItem('toan10_congthuc_history');
+          this.showHistoryScreen();
+          this.showToast("🗑️ Đã xóa lịch sử.");
+        });
+      }
+    };
+
+    // Hỗ trợ phím tắt 1, 2, 3, 4 và Enter/Space cho máy tính
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+      const activeId = document.querySelector('.screen.active')?.id;
+      if (activeId === 'screenGameplay') {
+        const keyMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+        if (keyMap[e.key] && !App.state.answered) App.handleSelectAnswer(keyMap[e.key]);
+        else if ((e.key === 'Enter' || e.code === 'Space') && App.state.answered && App.state.gameMode !== 'STUDENT_CLIENT') {
+          e.preventDefault();
+          App.goToNextQuestion();
+        }
+      } else if (activeId === 'screenRoundLeaderboard' && (e.key === 'Enter' || e.code === 'Space') && App.state.gameMode !== 'STUDENT_CLIENT') {
+        e.preventDefault();
+        App.continueFromLeaderboard();
+      }
+    });
+
+    window.onload = function () {
+      App.init();
+    };
+  </script>
+</body>
+</html>
